@@ -58,7 +58,7 @@ AUTO_REPLY - out-of-office or automatic reply.
 Fields:
 - fee_text: the EXACT words from the reply that state the fee THIS creator is asking for or agreeing to (e.g. "12k", "₹20,000", "1.5 lakh", "Rs. 12000"). Copy them verbatim. If they mention a usual rate and then the rate they will do for us, use the rate for us. Ignore follower counts, views, other brands' offers, and any amount from quoted earlier emails. null if they state no fee of their own. If they give a range or a foreign currency, copy it as written.
 - out_of_scope_items: short labels of off-brief asks (e.g. "exclusivity", "ad usage", "free products", "travel"). Empty if none.
-- question, question_topics: for questions, the question and which of deliverables|deadline|campaign|fee|other it is about.
+- question, question_topics: for questions, the question, and WHICH BRIEF FIELD CONTAINS THE ANSWER: "deliverables" (the deliverables text answers it), "deadline" (the posting deadline answers it), "campaign" (the campaign name answers it), "fee" (the fee on offer answers it). Use "other" whenever the brief shown above does not literally contain the answer (e.g. who the photographer is, shipping, contracts, payment dates, product ingredients, briefs or scripts) - even if the question is related to the campaign.
 - secondary_intent: the intent the reply would have if the out-of-scope ask were removed (only for OUT_OF_SCOPE; else null).
 - evidence: a short EXACT quote from the reply that supports the intent (copy verbatim, no paraphrase).
 - confidence: 0..1.

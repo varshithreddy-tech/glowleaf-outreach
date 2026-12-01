@@ -115,7 +115,7 @@ export function clarifyEmail(c: Ctx, offer: number): Email {
     subject: `[${c.invite_id}] Quick check`,
     body:
       `Hi ${firstName(c.name)},\n\n` +
-      `Thanks for your reply. Just to be sure: are you happy at ${formatINR(offer)}? If not, what fee would work?` +
+      `Thanks for your reply. Just to be sure: are you happy at ${formatINR(offer)}, or what fee would work for you instead?` +
       SIGN,
   };
 }

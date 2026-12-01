@@ -1,5 +1,5 @@
 // Silence handling: one reminder after T1, then close after T2. Uses the run's clock so tests can
-// fast-forward. Reminders sent while catching up are timestamped at their due time.
+// fast-forward. Reminders are timestamped when they are actually sent.
 import { config } from "./config";
 import { sql, logEvent, runNow, type RunRow, type InviteRow } from "./db";
 import { timerDecision, isFinal, type Status } from "./rules";
@@ -31,7 +31,8 @@ export async function runTimers(run: RunRow): Promise<number> {
         if (isFinal(cur.status)) break;
         const d = timerDecision(toTimerState(cur), now.getTime(), t1, t2);
         if (d.action === "NONE") break;
-        const at = new Date(Math.min(d.dueAt, now.getTime()));
+        // Timestamp at the run clock now: T2 is measured from when the reminder actually went out.
+        const at = now;
         if (d.action === "REMIND") {
           const creator = await getCreator(run.id, cur.creator_id);
           if (creator) {
