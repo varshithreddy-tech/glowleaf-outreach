@@ -1,0 +1,9 @@
+.env*
+!.env.example
+KEYS.txt
+node_modules/
+.vercel/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+evals/.runs/

@@ -1,0 +1,91 @@
+:root {
+  --bg: #f7f6f2;
+  --card: #ffffff;
+  --ink: #1d2320;
+  --muted: #6b726e;
+  --line: #e3e1da;
+  --accent: #2f6b4f;
+  --accent-ink: #ffffff;
+  --red: #b42318;
+  --red-bg: #fdecea;
+  --amber: #8a5a00;
+  --amber-bg: #fff4dc;
+  --blue-bg: #e8f0fb;
+  --green-bg: #e6f2ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141716;
+    --card: #1c201e;
+    --ink: #e8ebe9;
+    --muted: #9aa39e;
+    --line: #2d322f;
+    --accent: #5fae86;
+    --accent-ink: #0d1411;
+    --red: #ff8a80;
+    --red-bg: #3a1d1b;
+    --amber: #f3c46b;
+    --amber-bg: #3a2f17;
+    --blue-bg: #1c2836;
+    --green-bg: #1b2e23;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--accent); }
+.top { border-bottom: 1px solid var(--line); background: var(--card); }
+.brand { display: block; max-width: 1100px; margin: 0 auto; padding: 14px 16px; font-weight: 650; text-decoration: none; color: var(--ink); }
+.leaf { color: var(--accent); }
+.muted { color: var(--muted); font-weight: 400; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font-size: 22px; margin: 4px 0 14px; }
+h2 { font-size: 17px; margin: 24px 0 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.drop {
+  border: 2px dashed var(--line); border-radius: 10px; padding: 28px 16px; text-align: center; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.drop.over { border-color: var(--accent); background: var(--green-bg); }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.btn {
+  appearance: none; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer;
+}
+.btn.secondary { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .55; cursor: default; }
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.toggle button { border: 0; background: transparent; padding: 7px 12px; font: inherit; cursor: pointer; color: var(--ink); }
+.toggle button.on { background: var(--accent); color: var(--accent-ink); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+.tablewrap { overflow-x: auto; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--blue-bg); }
+.pill.CONFIRMED, .pill.complete, .pill.accepted { background: var(--green-bg); }
+.pill.DECLINED, .pill.NO_RESPONSE, .pill.rejected { background: var(--red-bg); color: var(--red); }
+.pill.ESCALATED { background: var(--amber-bg); color: var(--amber); }
+.pill.test { background: var(--amber-bg); color: var(--amber); }
+.errors { background: var(--red-bg); color: var(--red); border-radius: 8px; padding: 10px 14px 10px 30px; margin: 10px 0; }
+.warnings { background: var(--amber-bg); color: var(--amber); border-radius: 8px; padding: 10px 14px 10px 30px; margin: 10px 0; }
+.mail { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
+.mail.in { border-left: 4px solid var(--amber); }
+.mail.out { border-left: 4px solid var(--accent); }
+.mail .meta { font-size: 12px; color: var(--muted); }
+.mail .subj { font-weight: 600; margin: 2px 0 6px; }
+pre, .pre { white-space: pre-wrap; word-break: break-word; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 0; }
+.summary { background: var(--card); border: 1px solid var(--accent); border-radius: 8px; padding: 12px; }
+.demo { border: 2px dashed var(--amber); background: var(--amber-bg); }
+.demo h2 { margin-top: 0; color: var(--amber); }
+textarea, select, input[type=number] {
+  font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px;
+}
+textarea { width: 100%; min-height: 80px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+details > summary { cursor: pointer; }
+.small { font-size: 12px; }

@@ -1,0 +1,81 @@
+// Silence handling: one reminder after T1, then close after T2. Uses the run's clock so tests can
+// fast-forward. Reminders sent while catching up are timestamped at their due time.
+import { config } from "./config";
+import { sql, logEvent, runNow, type RunRow, type InviteRow } from "./db";
+import { timerDecision, isFinal, type Status } from "./rules";
+import { sendEmail } from "./mailer";
+import { reminderEmail } from "./templates";
+import { lockInvite, unlockInvite, getCreator, ctxOf, patchInvite } from "./invites";
+import { maybeSendSummaries } from "./summary";
+
+export async function runTimers(run: RunRow): Promise<number> {
+  if (run.status !== "accepted") return 0;
+  const now = runNow(run);
+  const t1 = config.reminderAfterMin;
+  const t2 = config.closeAfterReminderMin;
+  const pending = (await sql()`
+    SELECT * FROM invites WHERE run_id = ${run.id}
+      AND status NOT IN ('CONFIRMED','DECLINED','NO_RESPONSE','ESCALATED')
+    ORDER BY position`) as InviteRow[];
+  let changes = 0;
+  for (const p of pending) {
+    // Cheap pre-check before taking the lock.
+    const pre = timerDecision(toTimerState(p), now.getTime(), t1, t2);
+    if (pre.action === "NONE") continue;
+    const inv = await lockInvite(run.id, p.invite_id, 5_000);
+    if (!inv) continue;
+    try {
+      // Up to two steps per call: a catch-up tick can be both "remind" and "close".
+      let cur: InviteRow = inv;
+      for (let step = 0; step < 2; step++) {
+        if (isFinal(cur.status)) break;
+        const d = timerDecision(toTimerState(cur), now.getTime(), t1, t2);
+        if (d.action === "NONE") break;
+        const at = new Date(Math.min(d.dueAt, now.getTime()));
+        if (d.action === "REMIND") {
+          const creator = await getCreator(run.id, cur.creator_id);
+          if (creator) {
+            const res = await sendEmail({ run, invite: cur, creator, to: creator.email, email: reminderEmail(ctxOf(cur, creator), cur.offer), at });
+            await logEvent(run.id, cur.invite_id, "reminder", { result: res });
+          }
+          // The reminder is used even if sending was refused: never two reminders.
+          await patchInvite(run.id, cur.invite_id, { status: "REMINDER_SENT", reminder_sent: true, last_outbound_at: at }, at);
+        } else {
+          await patchInvite(run.id, cur.invite_id, { status: d.status, final: true }, at);
+          await logEvent(run.id, cur.invite_id, "timer_close", { status: d.status });
+        }
+        changes++;
+        cur = ((await sql()`SELECT * FROM invites WHERE run_id = ${run.id} AND invite_id = ${cur.invite_id}`) as InviteRow[])[0];
+      }
+    } finally {
+      await unlockInvite(run.id, p.invite_id);
+    }
+  }
+  await maybeSendSummaries(run);
+  return changes;
+}
+
+function toTimerState(i: InviteRow) {
+  return {
+    status: i.status as Status,
+    standardFee: 0,
+    maxFee: 0,
+    offer: i.offer,
+    counterUsed: i.counter_used,
+    clarificationUsed: i.clarification_used,
+    reminderSent: i.reminder_sent,
+    creatorReplied: i.creator_replied,
+    lastOutboundAt: i.last_outbound_at ? new Date(i.last_outbound_at).getTime() : Date.now(),
+  };
+}
+
+/** Timers for every recent active run (used by /api/poll). */
+export async function runAllTimers(): Promise<number> {
+  const runs = (await sql()`
+    SELECT * FROM runs WHERE status = 'accepted' AND completed_at IS NULL
+      AND created_at > now() - interval '3 days'
+    ORDER BY created_at DESC LIMIT 200`) as RunRow[];
+  let n = 0;
+  for (const r of runs) n += await runTimers(r);
+  return n;
+}
