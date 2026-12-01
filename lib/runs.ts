@@ -38,7 +38,7 @@ async function pool<T>(items: T[], n: number, fn: (t: T) => Promise<void>) {
   );
 }
 
-export async function createRun(file: Buffer, fileName: string, mode: "live" | "test", fresh: boolean): Promise<UploadResponse> {
+export async function createRun(file: Buffer, fileName: string, mode: "live" | "test", fresh: boolean, source: "user" | "eval" = "user"): Promise<UploadResponse> {
   const hash = crypto.createHash("sha256").update(file).digest("hex");
   const parsed = await parseRoster(file);
   const validation = parsed.ok ? validateRoster(parsed.sheets) : null;
@@ -47,8 +47,8 @@ export async function createRun(file: Buffer, fileName: string, mode: "live" | "
 
   if (errors.length) {
     const id = newRunId();
-    await sql()`INSERT INTO runs (id, mode, status, file_name, file_hash, errors, warnings)
-                VALUES (${id}, ${mode}, 'rejected', ${fileName}, ${hash}, ${JSON.stringify(errors)}::jsonb, ${JSON.stringify(warnings)}::jsonb)`;
+    await sql()`INSERT INTO runs (id, mode, status, file_name, file_hash, errors, warnings, source)
+                VALUES (${id}, ${mode}, 'rejected', ${fileName}, ${hash}, ${JSON.stringify(errors)}::jsonb, ${JSON.stringify(warnings)}::jsonb, ${source})`;
     const run = (await getRun(id))!;
     await logEvent(id, null, "upload_rejected", { errors });
     // Tell every valid manager in the file. No creator is ever contacted (the mailer also refuses).
@@ -77,8 +77,8 @@ export async function createRun(file: Buffer, fileName: string, mode: "live" | "
   }
 
   const id = newRunId();
-  await sql()`INSERT INTO runs (id, mode, status, file_name, file_hash, errors, warnings)
-              VALUES (${id}, ${mode}, 'accepted', ${fileName}, ${hash}, '[]'::jsonb, ${JSON.stringify(warnings)}::jsonb)`;
+  await sql()`INSERT INTO runs (id, mode, status, file_name, file_hash, errors, warnings, source)
+              VALUES (${id}, ${mode}, 'accepted', ${fileName}, ${hash}, '[]'::jsonb, ${JSON.stringify(warnings)}::jsonb, ${source})`;
   const run = (await getRun(id))!;
   const now = runNow(run);
 
@@ -184,11 +184,12 @@ export async function runView(id: string, opts: { poll: boolean } = { poll: true
   };
 }
 
-export async function listRuns(limit = 20) {
+export async function listRuns(limit = 20, includeEval = false) {
   return (await sql()`
     SELECT r.id AS run_id, r.mode, r.status, r.file_name, r.created_at, r.completed_at,
       (SELECT count(*)::int FROM invites i WHERE i.run_id = r.id) AS invites
-    FROM runs r ORDER BY r.created_at DESC LIMIT ${limit}`) as {
+    FROM runs r WHERE ${includeEval}::boolean OR r.source <> 'eval'
+    ORDER BY r.created_at DESC LIMIT ${limit}`) as {
     run_id: string; mode: string; status: string; file_name: string; created_at: string; completed_at: string | null; invites: number;
   }[];
 }

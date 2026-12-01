@@ -30,7 +30,8 @@ export const POST = handler(async (req: Request) => {
   const fresh = freshRaw === "1" || freshRaw === "true";
 
   const buf = Buffer.from(await file.arrayBuffer());
-  const res = await createRun(buf, file.name || "roster.xlsx", mode, fresh);
+  const source = String(form.get("source") ?? url.searchParams.get("source") ?? "").toLowerCase() === "eval" ? "eval" : "user";
+  const res = await createRun(buf, file.name || "roster.xlsx", mode, fresh, source);
   if (res.status === "rejected") {
     return json({ ...res, error: "Roster rejected: " + res.errors.join(" ") }, 400);
   }

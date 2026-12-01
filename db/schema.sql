@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS runs (
   completed_at    TIMESTAMPTZ
 );
 CREATE INDEX IF NOT EXISTS runs_hash_idx ON runs (mode, file_hash);
+-- user = uploaded from the UI / API; eval = uploaded by the eval harness (hidden from the home page).
+ALTER TABLE runs ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT 'user';
 
 CREATE TABLE IF NOT EXISTS creators (
   run_id        TEXT NOT NULL REFERENCES runs(id) ON DELETE CASCADE,

@@ -58,6 +58,7 @@ function makeApi(base: string, token: string): Api {
         fd.append("file", new Blob([new Uint8Array(buf)]), fixture ?? "roster.xlsx");
       }
       fd.append("mode", "test");
+      fd.append("source", "eval");
       if (opts.fresh) fd.append("fresh", "1");
       return call("POST", "/api/upload", fd);
     },
