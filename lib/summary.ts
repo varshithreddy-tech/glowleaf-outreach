@@ -35,11 +35,14 @@ export async function maybeSendSummaries(run: RunRow): Promise<void> {
     if (!list.every((i) => isFinal(i.status))) continue;
     const lines = summaryLines(list);
     // Claim the summary slot first: the primary key makes "exactly once" a database guarantee.
+    // Record the summary on the run's clock, so it matches the summary email's timestamp.
+    const at = runNow(run);
     const claimed = await sql()`
-      INSERT INTO summaries (run_id, manager_email, lines) VALUES (${run.id}, ${manager}, ${JSON.stringify(lines)}::jsonb)
+      INSERT INTO summaries (run_id, manager_email, lines, sent_at)
+      VALUES (${run.id}, ${manager}, ${JSON.stringify(lines)}::jsonb, ${at.toISOString()}::timestamptz)
       ON CONFLICT DO NOTHING RETURNING run_id`;
     if (claimed.length === 0) continue;
-    const res = await sendEmail({ run, to: manager, email: summaryEmail(lines), at: runNow(run), newThread: true });
+    const res = await sendEmail({ run, to: manager, email: summaryEmail(lines), at, newThread: true });
     await logEvent(run.id, null, "summary_sent", { manager, lines, result: res });
   }
   if (invites.every((i) => isFinal(i.status))) {
