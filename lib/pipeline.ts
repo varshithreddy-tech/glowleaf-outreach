@@ -1,6 +1,7 @@
 // Invite-level lists for each step of the outreach process (left navigator pages).
 import { sql } from "./db";
 import type { ModeFilter } from "./dashboard";
+import { cleanReply } from "./reply-clean";
 
 export const STAGES = ["offers", "replies", "escalations", "followups", "deals"] as const;
 export type Stage = (typeof STAGES)[number];
@@ -49,7 +50,7 @@ export async function stageInvites(stage: Stage, mode: ModeFilter) {
     max_fee: Number(r.max_fee),
     mode: String(r.mode),
     file_name: String(r.file_name ?? ""),
-    last_reply: r.last_reply ? String(r.last_reply).slice(0, 400) : null,
+    last_reply: r.last_reply ? (cleanReply(String(r.last_reply)) || String(r.last_reply)).slice(0, 400) : null,
     last_out_kind: r.last_out_kind ? String(r.last_out_kind) : null,
     offer_delivery: r.offer_delivery ? String(r.offer_delivery) : null,
     last_activity: r.last_activity ? String(r.last_activity) : null,

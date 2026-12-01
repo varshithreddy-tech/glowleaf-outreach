@@ -27,7 +27,7 @@ export default function Overview() {
           <Link key={s.href} href={s.href} className="step-card">
             <div className="n">STEP {s.n}</div>
             <div className="v">{stepValues[s.href]}</div>
-            <div className="l">{s.label} · {stepNote[s.href]}</div>
+            <div className="l"><b style={{ color: "var(--ink)" }}>{s.label}</b><br />{stepNote[s.href]}</div>
           </Link>
         ))}
       </div>
@@ -72,7 +72,7 @@ export default function Overview() {
           <div className="sub">Click an item to open its conversation.</div>
           {dash.activity.length === 0 ? <Empty title="No emails yet">Upload a roster to start.</Empty> : (
             <div>
-              {dash.activity.slice(0, 8).map((a, i) => (
+              {dash.activity.slice(0, 6).map((a, i) => (
                 <Link key={i} href={`/runs/${a.run_id}${a.invite_id ? `?invite=${a.invite_id}` : ""}`} style={{ display: "flex", gap: 10, padding: "8px 0", borderBottom: "1px solid var(--line)", color: "var(--ink)", textDecoration: "none" }}>
                   <span className={`k-icon ${a.direction === "in" ? "t-butter" : "t-sky"}`} style={{ width: 28, height: 28, borderRadius: 8, display: "grid", placeItems: "center", flex: "none" }}>
                     <Icon name={a.direction === "in" ? "inbox" : "send"} size={14} />
