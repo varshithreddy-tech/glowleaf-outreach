@@ -1,4 +1,4 @@
-// Builds evals/manual-test-sheet.xlsx: realistic creator replies run against the app (test mode,
+// Builds evals/Glowleaf_Test_Cases.xlsx (input-template format + a Test Cases tab): realistic creator replies run against the app (test mode,
 // nothing is really emailed), with what the app should do, what it did, and the emails it sent back.
 //   npx tsx evals/manual-sheet.ts --base-url https://glowleaf-outreach-nu.vercel.app
 import { config as loadEnv } from "dotenv";
@@ -12,7 +12,7 @@ const args = process.argv.slice(2);
 const BASE = (args[args.indexOf("--base-url") + 1] || "https://glowleaf-outreach-nu.vercel.app").replace(/\/$/, "");
 const TOKEN = process.env.TEST_TOKEN || "";
 const FIX = path.join(process.cwd(), "evals", "fixtures");
-const OUT = path.join(process.cwd(), "evals", "manual-test-sheet.xlsx");
+const OUT = path.join(process.cwd(), "evals", "Glowleaf_Test_Cases.xlsx");
 
 const EMAIL: Record<string, string> = {
   "INV-001": "riya.kapoor@example.com", "INV-002": "arjun.mehta@example.com", "INV-003": "meera.iyer@example.com",
@@ -139,93 +139,90 @@ async function runCase(c: TCase): Promise<Out> {
     }
   }));
 
+  // ---- Write the workbook in the Glowleaf input-template format ----
+  // Start from the real template so fonts, fills, borders and sheet setup match it exactly.
   const wb = new ExcelJS.Workbook();
-  const ws = wb.addWorksheet("Test cases", { views: [{ state: "frozen", ySplit: 5 }] });
-  const font = { name: "Arial", size: 10 };
-  ws.columns = [
-    { width: 5 }, { width: 30 }, { width: 9 }, { width: 38 }, { width: 26 }, { width: 11 }, { width: 38 },
-    { width: 26 }, { width: 11 }, { width: 70 }, { width: 10 }, { width: 42 }, { width: 16 }, { width: 30 },
-  ];
-  ws.getCell("A1").value = "Glowleaf outreach — reply test sheet";
-  ws.getCell("A1").font = { name: "Arial", size: 14, bold: true };
-  ws.getCell("A2").value = `Ran against ${BASE} in TEST mode (nothing was really emailed) on ${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST. Roster: evals/fixtures/valid.xlsx — Riya C001 std ₹10,000 / max ₹14,000; Meera C003 std = max ₹15,000; Sana C005 has INV-005 + INV-006.`;
-  ws.getCell("A2").font = { ...font, italic: true };
-  ws.getCell("A3").value = "Passed";
-  ws.getCell("B3").value = { formula: `COUNTIF(K6:K${5 + CASES.length},"PASS")&" of "&COUNTA(K6:K${5 + CASES.length})`, result: "" } as ExcelJS.CellFormulaValue;
-  const passCount = CASES.filter((c, i) => results[i].status.trim() === c.expStatus.trim() && results[i].fee === c.expFee).length;
-  (ws.getCell("B3").value as ExcelJS.CellFormulaValue).result = `${passCount} of ${CASES.length}`;
-  wb.calcProperties.fullCalcOnLoad = true;
-  ws.getCell("A3").font = { ...font, bold: true };
-  ws.getCell("B3").font = { ...font, bold: true };
-  ws.getCell("D3").value = "Fee column = agreed fee if CONFIRMED, offer on the table if COUNTER_SENT, otherwise “-”. Yellow columns M–N are for your own manual check.";
-  ws.getCell("D3").font = { ...font, italic: true };
+  await wb.xlsx.readFile(path.join(process.cwd(), "Glowleaf_Input_Template.xlsx"));
+  const HEADER_FILL: ExcelJS.Fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF14412F" } };
+  const HEADER_FONT: Partial<ExcelJS.Font> = { name: "Arial", size: 11, bold: true, color: { argb: "FFFFFFFF" } };
+  const BODY_FONT: Partial<ExcelJS.Font> = { name: "Arial", size: 10 };
+  const BORDER: Partial<ExcelJS.Borders> = {
+    top: { style: "thin", color: { argb: "FFBFBFBF" } }, left: { style: "thin", color: { argb: "FFBFBFBF" } },
+    bottom: { style: "thin", color: { argb: "FFBFBFBF" } }, right: { style: "thin", color: { argb: "FFBFBFBF" } },
+  };
 
-  const header = ["#", "Scenario", "Invite", "Creator's reply (what you send)", "Expected status", "Expected fee", "Expected reply from the app",
-    "Actual status", "Actual fee", "Actual emails the app sent back (subject + body)", "Result", "Run (open to see the thread)", "Your result (PASS/FAIL)", "Your notes"];
-  const hr = ws.getRow(5);
-  header.forEach((h, i) => {
-    const cell = hr.getCell(i + 1);
-    cell.value = h;
-    cell.font = { ...font, bold: true, color: { argb: "FFFFFFFF" } };
-    cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2F6B4F" } };
-    cell.alignment = { wrapText: true, vertical: "middle" };
-  });
-  hr.height = 30;
-
-  CASES.forEach((c, i) => {
-    const r = results[i];
-    const rowN = 6 + i;
-    const replies = c.kind === "upload" ? `Upload ${c.fixture}` : c.steps.map((s, j) => ("tick" in s ? `(wait ${s.tick} min)` : `${c.steps.length > 1 ? `${j + 1}) ` : ""}${s.invite && s.invite !== c.invite ? `[${s.invite}] ` : ""}${s.from ? `from ${s.from}: ` : ""}"${s.reply}"`)).join("\n");
-    const row = ws.getRow(rowN);
-    const vals: (string | number | ExcelJS.CellFormulaValue | ExcelJS.CellHyperlinkValue)[] = [
-      i + 1, c.scenario, c.invite, replies, c.expStatus, c.expFee, c.expReply, r.status, r.fee, r.emails.slice(0, 3000),
-      { formula: `IF(AND(TRIM(H${rowN})=TRIM(E${rowN}),TRIM(I${rowN}&"")=TRIM(F${rowN}&"")),"PASS","FAIL")`, result: r.status.trim() === c.expStatus.trim() && r.fee === c.expFee ? "PASS" : "FAIL" },
-      r.runId ? { text: r.runId, hyperlink: `${BASE}/runs/${r.runId}` } : "-",
-      "", "",
-    ];
-    vals.forEach((v, j) => {
-      const cell = row.getCell(j + 1);
-      cell.value = v as ExcelJS.CellValue;
-      cell.font = j === 11 ? { ...font, color: { argb: "FF1155CC" }, underline: true } : font;
-      cell.alignment = { wrapText: true, vertical: "top" };
-      if (j >= 12) cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFFF2CC" } };
-      cell.border = { bottom: { style: "thin", color: { argb: "FFE3E1DA" } } };
+  function fillSheet(ws: ExcelJS.Worksheet, header: string[], rows: (string | number | ExcelJS.CellFormulaValue)[][], widths: number[], wrap = false) {
+    // Clear the template's example rows, keep the sheet itself.
+    for (let r = ws.rowCount; r >= 1; r--) ws.spliceRows(r, 1);
+    ws.columns = widths.map((w) => ({ width: w }));
+    const hr = ws.getRow(1);
+    header.forEach((h, i) => {
+      const c = hr.getCell(i + 1);
+      c.value = h; c.font = HEADER_FONT; c.fill = HEADER_FILL; c.border = BORDER;
+      c.alignment = { vertical: "middle", wrapText: wrap };
     });
-  });
-  // Colour the Result column.
-  ws.addConditionalFormatting({
-    ref: `K6:K${5 + CASES.length}`,
-    rules: [
-      { type: "containsText", operator: "containsText", text: "PASS", priority: 1, style: { fill: { type: "pattern", pattern: "solid", bgColor: { argb: "FFC6EFCE" } }, font: { color: { argb: "FF006100" }, bold: true } } },
-      { type: "containsText", operator: "containsText", text: "FAIL", priority: 2, style: { fill: { type: "pattern", pattern: "solid", bgColor: { argb: "FFFFC7CE" } }, font: { color: { argb: "FF9C0006" }, bold: true } } },
-    ],
-  });
-  ws.autoFilter = { from: "A5", to: `N${5 + CASES.length}` };
+    hr.height = wrap ? 30 : 24;
+    rows.forEach((vals, ri) => {
+      const row = ws.getRow(ri + 2);
+      vals.forEach((v, ci) => {
+        const c = row.getCell(ci + 1);
+        c.value = v as ExcelJS.CellValue;
+        c.font = BODY_FONT; c.border = BORDER;
+        c.alignment = { vertical: "top", wrapText: wrap };
+      });
+    });
+    ws.views = [{ state: "frozen", ySplit: 1, topLeftCell: "A2", activeCell: "A2" }];
+  }
 
-  const how = wb.addWorksheet("How to test it yourself");
-  how.columns = [{ width: 110 }];
-  [
-    "How to try these yourself",
-    "",
-    "Option A — no real email (recommended first):",
-    "1. Open https://glowleaf-outreach-nu.vercel.app, choose Test mode, upload evals/fixtures/valid.xlsx.",
-    "2. On the run page, use the box 'DEMO — simulated creator reply': pick the invite (column C) and paste the reply from column D.",
-    "3. For 'wait N min' rows, click 'Fast-forward 30 min'.",
-    "4. Compare the status table and the invite's Thread with columns E–G, then fill in columns M–N on the first sheet.",
-    "",
-    "Option B — real email:",
-    "1. Make a one-row roster with your own address as creator and manager (standard 10,000 / max 14,000), upload in Live mode.",
-    "2. Reply to the offer email from your phone with the text from column D. Keep [INV-001] in the subject (just press Reply).",
-    "3. Within about a minute (cron polls every minute) the reply email arrives; also click 'Check inbox now' on the run page.",
-    "",
-    "Columns: E–G = what should happen; H–J = what the app actually did on this run; K = formula comparing them; L = link to that run's page.",
-  ].forEach((t, i) => {
-    const c = how.getCell(`A${i + 1}`);
-    c.value = t;
-    c.font = { name: "Arial", size: i === 0 ? 13 : 10, bold: i === 0 || t.startsWith("Option") };
-    c.alignment = { wrapText: true };
-  });
+  // Creators + Invitations: the test roster (same as evals/fixtures/valid.xlsx) — this file can be uploaded as-is.
+  fillSheet(wb.getWorksheet("Creators")!, ["creator_id", "name", "email", "niche", "standard_fee", "max_fee"], [
+    ["C001", "Riya Kapoor", "riya.kapoor@example.com", "Skincare", 10000, 14000],
+    ["C002", "Arjun Mehta", "arjun.mehta@example.com", "Grooming", 8000, 10000],
+    ["C003", "Meera Iyer", "meera.iyer@example.com", "Beauty", 15000, 15000],
+    ["C004", "Kabir Shah", "kabir.shah@example.com", "Lifestyle", 12000, 18000],
+    ["C005", "Sana Khan", "sana.khan@example.com", "Skincare", 5000, 7000],
+  ], [12, 20, 32, 14, 14, 12]);
+  fillSheet(wb.getWorksheet("Invitations")!, ["invite_id", "creator_id", "campaign", "deliverables", "post_deadline", "manager_email"], [
+    ["INV-001", "C001", "Glow Serum Launch", "1 Reel and 2 Stories", "2026-12-15", "manager@example.com"],
+    ["INV-002", "C002", "Glow Serum Launch", "1 Reel and 2 Stories", "2026-12-15", "manager@example.com"],
+    ["INV-003", "C003", "Glow Serum Launch", "1 Reel and 2 Stories", "2026-12-15", "manager@example.com"],
+    ["INV-004", "C004", "Glow Serum Launch", "1 Reel and 2 Stories", "2026-12-15", "manager@example.com"],
+    ["INV-005", "C005", "Glow Serum Launch", "1 Reel and 2 Stories", "2026-12-15", "manager@example.com"],
+    ["INV-006", "C005", "Sunscreen Summer Drop", "1 Reel", "2026-12-15", "manager@example.com"],
+  ], [12, 12, 22, 24, 15, 28]);
 
+  // Test Cases: same look as the template sheets.
+  const tc = wb.addWorksheet("Test Cases");
+  const n = CASES.length;
+  const rows = CASES.map((c, i) => {
+    const r = results[i];
+    const rowN = i + 2;
+    const replies = c.kind === "upload" ? `Upload ${c.fixture}`
+      : c.steps.map((s, j) => ("tick" in s ? `(wait ${s.tick} min)` : `${c.steps.length > 1 ? `${j + 1}) ` : ""}${s.invite && s.invite !== c.invite ? `[${s.invite}] ` : ""}${s.from ? `from ${s.from}: ` : ""}${s.reply}`)).join("\n");
+    const pass = r.status.trim() === c.expStatus.trim() && r.fee === c.expFee;
+    return [
+      `TC-${String(i + 1).padStart(2, "0")}`, c.scenario, c.invite, replies, c.expStatus, c.expFee, c.expReply,
+      r.status, r.fee, r.emails.slice(0, 2000),
+      { formula: `IF(AND(TRIM(H${rowN})=TRIM(E${rowN}),TRIM(I${rowN}&"")=TRIM(F${rowN}&"")),"PASS","FAIL")`, result: pass ? "PASS" : "FAIL" } as ExcelJS.CellFormulaValue,
+      r.runId ? `${BASE}/runs/${r.runId}` : "-",
+    ];
+  });
+  fillSheet(tc, ["test_id", "scenario", "invite_id", "creator_reply_sent", "expected_status", "expected_fee", "expected_app_reply",
+    "actual_status", "actual_fee", "actual_app_reply", "result", "run_link"], rows,
+    [9, 30, 10, 40, 24, 12, 40, 24, 11, 70, 9, 52], true);
+  // Totals under the table (plain formulas, no conditional formatting).
+  const tot = tc.getRow(n + 3);
+  tot.getCell(1).value = "Passed";
+  tot.getCell(2).value = { formula: `COUNTIF(K2:K${n + 1},"PASS")`, result: CASES.filter((c, i) => results[i].status.trim() === c.expStatus.trim() && results[i].fee === c.expFee).length };
+  tot.getCell(3).value = "of";
+  tot.getCell(4).value = { formula: `COUNTA(K2:K${n + 1})`, result: n };
+  for (let k = 1; k <= 4; k++) tot.getCell(k).font = { ...BODY_FONT, bold: true };
+  const note = tc.getRow(n + 4);
+  note.getCell(1).value = `Ran against ${BASE} in TEST mode (no real emails) on ${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST, using the roster on the Creators / Invitations tabs. expected_fee / actual_fee = agreed fee if CONFIRMED, offer on the table if COUNTER_SENT, otherwise "-".`;
+  note.getCell(1).font = { ...BODY_FONT, italic: true };
+  tc.autoFilter = undefined as unknown as ExcelJS.AutoFilter;
+
+  wb.calcProperties.fullCalcOnLoad = true;
   await wb.xlsx.writeFile(OUT);
   const pass = CASES.filter((c, i) => results[i].status.trim() === c.expStatus.trim() && results[i].fee === c.expFee).length;
   console.log(`\nwrote ${path.relative(process.cwd(), OUT)} — ${pass} of ${CASES.length} PASS`);
