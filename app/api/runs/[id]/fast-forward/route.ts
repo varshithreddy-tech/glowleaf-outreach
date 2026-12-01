@@ -4,7 +4,7 @@ import { getRun } from "@/lib/db";
 import { advanceClock } from "@/lib/runs";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 export const POST = handler(async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
   const { id } = await ctx.params;

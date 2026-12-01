@@ -7,7 +7,7 @@ function num(name: string, def: number): number {
 
 export const config = {
   get geminiApiKey() { return process.env.GEMINI_API_KEY || ""; },
-  get geminiModel() { return process.env.GEMINI_MODEL || "gemini-2.5-flash"; },
+  get geminiModel() { return process.env.GEMINI_MODEL || "gemini-3.8-flash"; },
   get databaseUrl() { return process.env.DATABASE_URL || ""; },
   get gmailAddress() { return (process.env.GMAIL_ADDRESS || "").trim().toLowerCase(); },
   get gmailAppPassword() { return (process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, ""); },
@@ -20,7 +20,7 @@ export const config = {
   /** Eval-only fault injection. Must never be set on Vercel. */
   get sabotage() { return process.env.EVAL_SABOTAGE || ""; },
   fromName: "Glowleaf Partnerships",
-  classifierTimeoutMs: 25000,
+  classifierTimeoutMs: 18000,
 };
 
 export function timersValid(): boolean {

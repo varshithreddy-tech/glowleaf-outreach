@@ -1,6 +1,6 @@
 // The AI reads what a reply MEANS. It never decides a fee or a status, and never writes email
 // text. Every field it returns is checked in code before the rules engine sees it.
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { z } from "zod";
 import { config } from "./config";
 import { parseFee } from "./fees";
@@ -110,7 +110,7 @@ async function callModel(reply: string, ctx: ClassifyContext, fault: Fault): Pro
         temperature: 0,
         responseMimeType: "application/json",
         responseSchema: RESPONSE_SCHEMA,
-        thinkingConfig: { thinkingBudget: 512 },
+        thinkingConfig: config.geminiModel.startsWith("gemini-2") ? { thinkingBudget: 512 } : { thinkingLevel: ThinkingLevel.LOW },
         abortSignal: controller.signal,
       },
     });

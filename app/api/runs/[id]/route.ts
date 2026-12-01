@@ -2,7 +2,7 @@ import { handler, json, err, methodNotAllowed } from "@/lib/http";
 import { runView } from "@/lib/runs";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 export const GET = handler(async (_req: Request, ctx: { params: Promise<{ id: string }> }) => {
   const { id } = await ctx.params;

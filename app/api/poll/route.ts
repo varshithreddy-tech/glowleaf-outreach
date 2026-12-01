@@ -4,7 +4,7 @@ import { pollInbox } from "@/lib/inbound";
 import { runAllTimers } from "@/lib/timers";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 const poll = handler(async (req: Request) => {
   const url = new URL(req.url);

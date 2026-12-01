@@ -4,7 +4,7 @@ import { getRun } from "@/lib/db";
 import { advanceClock, runView } from "@/lib/runs";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 export const POST = handler(async (req: Request) => {
   if (!tokenOk(req.headers.get("x-test-token"), config.testToken)) return err(401, "Missing or wrong x-test-token.");
