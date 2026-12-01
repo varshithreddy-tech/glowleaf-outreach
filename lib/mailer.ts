@@ -105,7 +105,7 @@ export async function sendEmail(args: SendArgs): Promise<SendResult> {
   const messageId = newMessageId(invite?.invite_id ?? null);
   let inReplyTo: string | null = null;
   let references: string[] = [];
-  if (invite && !args.newThread) {
+  if (invite && !args.newThread && email.kind !== "offer") {
     const thread = (await sql()`
       SELECT message_id FROM messages
       WHERE run_id = ${run.id} AND invite_id = ${invite.invite_id} AND message_id IS NOT NULL

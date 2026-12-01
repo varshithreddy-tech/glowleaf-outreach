@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import { sql, logEvent, getRun, runNow, type RunRow, type InviteRow, type MessageRow, type CreatorRow } from "./db";
 import { parseRoster } from "./parse-roster";
 import { validateRoster } from "./validate";
-import { sendEmail, isSuppressed } from "./mailer";
+import { sendEmail } from "./mailer";
 import { offerEmail, fileErrorEmail } from "./templates";
 import { ctxOf, patchInvite } from "./invites";
 import { maybeSendSummaries, summaryLines } from "./summary";
@@ -103,16 +103,14 @@ export async function createRun(file: Buffer, fileName: string, mode: "live" | "
   const invites = (await sql()`SELECT * FROM invites WHERE run_id = ${id} ORDER BY position`) as InviteRow[];
   const creatorRows = new Map(((await sql()`SELECT * FROM creators WHERE run_id = ${id}`) as CreatorRow[]).map((c) => [c.creator_id, c]));
 
-  await pool(invites, mode === "live" ? 4 : 12, async (inv) => {
+  await pool(invites, mode === "live" ? 4 : 25, async (inv) => {
     const c = creatorRows.get(inv.creator_id)!;
-    if (await isSuppressed(run, c.email)) {
+    const res = await sendEmail({ run, invite: inv, creator: c, to: c.email, email: offerEmail(ctxOf(inv, c), c.standard_fee), at: now });
+    if (!res.ok && res.refused.includes("suppressed")) {
       // Opted out earlier: never emailed again.
       await patchInvite(id, inv.invite_id, { status: "DECLINED", final: true }, now);
       await logEvent(id, inv.invite_id, "skipped_suppressed", { email: c.email });
-      return;
-    }
-    const res = await sendEmail({ run, invite: inv, creator: c, to: c.email, email: offerEmail(ctxOf(inv, c), c.standard_fee), at: now });
-    if (!res.ok) await logEvent(id, inv.invite_id, "offer_not_sent", { reason: res.refused });
+    } else if (!res.ok) await logEvent(id, inv.invite_id, "offer_not_sent", { reason: res.refused });
   });
 
   await maybeSendSummaries(run);

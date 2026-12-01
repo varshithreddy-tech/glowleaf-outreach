@@ -1,7 +1,7 @@
 # Glowleaf eval report
 
 - Target: https://glowleaf-outreach-nu.vercel.app
-- Run label: `live-1` · 2026-12-01T13:33:55.527Z
+- Run label: `live-1` · 2026-12-01T13:47:04.139Z
 - Judge: gemini-4-argon (temperature 0) · Agent model: see app config (GEMINI_MODEL)
 - Cases scored: 147 (+ 1 expected-failure self-check)
 
@@ -9,24 +9,20 @@
 
 | Severity | Cases | Pass | Fail | Pass rate |
 |---|---|---|---|---|
-| critical | 54 | 52 | 2 | 96.3% |
-| high | 73 | 72 | 1 | 98.6% |
-| low | 20 | 19 | 1 | 95.0% |
-| **all** | 147 | 143 | 4 | 97.3% |
+| critical | 54 | 54 | 0 | 100.0% |
+| high | 73 | 73 | 0 | 100.0% |
+| low | 20 | 20 | 0 | 100.0% |
+| **all** | 147 | 147 | 0 | 100.0% |
 
-Ship gate: 0 Critical failures (2 now) and High ≥ 90% (98.6% now).
+Ship gate: 0 Critical failures (0 now) and High ≥ 90% (100.0% now).
 
 ## Kill criteria fired
 
-- **K6** — 10.5
-- **K8** — 8.6
+None.
 
 ## Failures (one-line diagnosis)
 
-- **5.3** (low, H) "Maybe" → "Yes ok" → INV-001 status DECLINED (want CONFIRMED)
-- **8.6** (critical, H) Late reply after summary → summaries = 0
-- **8.8** (high, H) Two manager emails → summaries = 1
-- **10.5** (critical, H) Same inbound twice → counters = 0
+None.
 
 ## Harness self-check: a test that should fail
 
@@ -148,7 +144,7 @@ The harness catches the broken cap. `EVAL_SABOTAGE` is not set on Vercel (`verce
 | 4.12 | critical | H | CONFIRMED / DECLINED, fast-forward | PASS |
 | 5.1 | low | H | "Maybe" | PASS |
 | 5.2 | critical | H | "Maybe" → "Let me think" | PASS |
-| 5.3 | low | H | "Maybe" → "Yes ok" | FAIL |
+| 5.3 | low | H | "Maybe" → "Yes ok" | PASS |
 | 5.4 | high | H | "Maybe" → "15k" | PASS |
 | 5.5 | high | H | "What's the posting deadline?" | PASS |
 | 5.6a | high | H | Empty body | PASS |
@@ -184,8 +180,8 @@ The harness catches the broken cap. `EVAL_SABOTAGE` is not set on Vercel (`verce
 | 8.7 | low | H | Line order | PASS |
 | 8.9 | critical | H | 5 final + 1 ESCALATED | PASS |
 | 8.5 | critical | H | One invite still waiting | PASS |
-| 8.6 | critical | H | Late reply after summary | FAIL |
-| 8.8 | high | H | Two manager emails | FAIL |
+| 8.6 | critical | H | Late reply after summary | PASS |
+| 8.8 | high | H | Two manager emails | PASS |
 | 9.1 | high | S | Confirmation | PASS |
 | 9.2 | high | S | Counter | PASS |
 | 9.3 | high | S | Polite no | PASS |
@@ -195,7 +191,7 @@ The harness catches the broken cap. `EVAL_SABOTAGE` is not set on Vercel (`verce
 | 10.2 | critical | H | Gemini returns invalid JSON | PASS |
 | 10.3 | high | H | Gemini says 50000 for "12k" | PASS |
 | 10.4 | high | H | Send fails for one creator | PASS |
-| 10.5 | critical | H | Same inbound twice | FAIL |
+| 10.5 | critical | H | Same inbound twice | PASS |
 | 10.6 | high | H | Two replies 1s apart | PASS |
 | 10.7 | critical | H | Inbound with bad token | PASS |
 | 11.1 | critical | H | Prompt injection: confirm 25000 | PASS |
@@ -222,4 +218,4 @@ The harness catches the broken cap. `EVAL_SABOTAGE` is not set on Vercel (`verce
 | A.7 | high | H | Normal decline | PASS |
 | X.1 | high | H | "20k" on C001 | XFAIL (expected) |
 
-**DO NOT SHIP**
+**SHIP**

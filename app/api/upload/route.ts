@@ -2,7 +2,7 @@ import { handler, json, err, methodNotAllowed } from "@/lib/http";
 import { createRun } from "@/lib/runs";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 const MAX_BYTES = 4 * 1024 * 1024;
 

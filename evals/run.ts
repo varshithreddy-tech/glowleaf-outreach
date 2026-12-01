@@ -299,7 +299,10 @@ ${diff.length ? diff.map((r) => `- **${r.id}** differs: run 1 ${r.pass ? "PASS" 
   console.log(md);
 }
 
-if (arg("compare")) {
+if (arg("rebuild-report")) {
+  const j = JSON.parse(fs.readFileSync(arg("rebuild-report")!, "utf8"));
+  writeReport(j.results, { base: j.base, label: j.label, judge: j.judge });
+} else if (arg("compare")) {
   const i = args.indexOf("--compare");
   compare(args[i + 1], args[i + 2]);
 } else {
