@@ -8,7 +8,7 @@ import { reminderEmail } from "./templates";
 import { lockInvite, unlockInvite, getCreator, ctxOf, patchInvite } from "./invites";
 import { maybeSendSummaries } from "./summary";
 
-export async function runTimers(run: RunRow): Promise<number> {
+export async function runTimers(run: RunRow, deadline = Infinity): Promise<number> {
   if (run.status !== "accepted") return 0;
   const now = runNow(run);
   const t1 = config.reminderAfterMin;
@@ -19,6 +19,7 @@ export async function runTimers(run: RunRow): Promise<number> {
     ORDER BY position`) as InviteRow[];
   let changes = 0;
   for (const p of pending) {
+    if (Date.now() > deadline) break; // budget used up; the next poll continues
     // Cheap pre-check before taking the lock.
     const pre = timerDecision(toTimerState(p), now.getTime(), t1, t2);
     if (pre.action === "NONE") continue;
@@ -87,7 +88,7 @@ export async function runAllTimers(budgetMs = 40_000): Promise<number> {
   const start = Date.now();
   for (const r of runs) {
     if (Date.now() - start > budgetMs) break; // the next poll continues
-    n += await runTimers(r);
+    n += await runTimers(r, start + budgetMs);
   }
   return n;
 }

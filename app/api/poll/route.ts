@@ -22,7 +22,7 @@ const poll = handler(async (req: Request) => {
     after(async () => {
       try {
         const inbox = await pollInbox();
-        const timerChanges = await runAllTimers(50_000);
+        const timerChanges = await runAllTimers(45_000);
         await logEvent(null, null, "poll", { inbox: { ok: inbox.ok, stage: inbox.stage, handled: inbox.handled, error: inbox.error, ms: inbox.ms }, timer_changes: timerChanges });
       } catch (e) {
         await logEvent(null, null, "poll_error", { error: String((e as Error)?.message || e).slice(0, 300) });
