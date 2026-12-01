@@ -1,2 +1,2 @@
 case_id,judge_model,judge_pass,judge_reasons
-"2.7","gemini-4-argon","true","1:Y The email explicitly says 'Reply yes to confirm, or tell us your rate.' | 2:Y The email makes no mention of exclusivity, ad rights, or detailed payment terms. | 3:Y The email makes no claims about the product beyond the campaign name ('Glow Serum Launch'), deliverables, and deadline."
+"9.3","gemini-4-argon","true","1:Y The email uses polite language ('Thank you', 'Unfortunately', 'We really appreciate your time', 'Warm regards'). | 2:Y Explicitly states 'we can't go above ₹14,000 for this campaign'. | 3:Y Makes a clean break for this campaign without promising future renegotiation."

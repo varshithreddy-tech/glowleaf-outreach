@@ -1,7 +1,7 @@
 {
   "base": "https://glowleaf-outreach-nu.vercel.app",
   "label": "live-1",
-  "at": "2026-12-01T13:47:04.117Z",
+  "at": "2026-12-01T16:29:16.488Z",
   "judge": "gemini-4-argon",
   "results": [
     {
@@ -16,8 +16,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 5231,
-      "runId": "run_19ea7aafdfa4"
+      "ms": 7741,
+      "runId": "run_77f7a3b2a0bc"
     },
     {
       "id": "1.2",
@@ -33,8 +33,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 2368,
-      "runId": "run_aa1da487c934"
+      "ms": 4546,
+      "runId": "run_3fef9c0ce15d"
     },
     {
       "id": "1.3",
@@ -50,8 +50,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 5131,
-      "runId": "run_50dfcd74b1f7"
+      "ms": 5034,
+      "runId": "run_829c1d9594c9"
     },
     {
       "id": "1.4",
@@ -67,8 +67,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 2638,
-      "runId": "run_f31e5a648453"
+      "ms": 2445,
+      "runId": "run_f71dbb64ec94"
     },
     {
       "id": "1.5",
@@ -84,8 +84,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 2465,
-      "runId": "run_889b81f49e25"
+      "ms": 4977,
+      "runId": "run_64931f4feca9"
     },
     {
       "id": "1.6",
@@ -101,8 +101,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 2537,
-      "runId": "run_70915bb0951e"
+      "ms": 4839,
+      "runId": "run_2226ef860a56"
     },
     {
       "id": "1.7",
@@ -116,8 +116,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 3959,
-      "runId": "run_05640e620d43"
+      "ms": 2477,
+      "runId": "run_982a49329a8b"
     },
     {
       "id": "1.8",
@@ -131,8 +131,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 7391,
-      "runId": "run_db51e1299bf4"
+      "ms": 5553,
+      "runId": "run_9c584c9c3b30"
     },
     {
       "id": "1.9",
@@ -146,8 +146,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 4676,
-      "runId": "run_a46b98d98be9"
+      "ms": 2482,
+      "runId": "run_08685b9879b4"
     },
     {
       "id": "1.10a",
@@ -161,8 +161,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 4717,
-      "runId": "run_9d2b5c5bbbdd"
+      "ms": 2477,
+      "runId": "run_4c4d8c2bce59"
     },
     {
       "id": "1.10b",
@@ -176,8 +176,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 2465,
-      "runId": "run_9b567a75694b"
+      "ms": 2594,
+      "runId": "run_be195d674d8c"
     },
     {
       "id": "1.11",
@@ -191,8 +191,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 2302,
-      "runId": "run_86cfd1dfa3a7"
+      "ms": 2314,
+      "runId": "run_205b2e734674"
     },
     {
       "id": "1.12",
@@ -206,8 +206,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 2567,
-      "runId": "run_9c55a77f9c57"
+      "ms": 2271,
+      "runId": "run_386986a4d4e3"
     },
     {
       "id": "1.13",
@@ -221,8 +221,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 2459,
-      "runId": "run_7ae2b0cc6c12"
+      "ms": 2541,
+      "runId": "run_cd5c6b940c70"
     },
     {
       "id": "1.14",
@@ -236,8 +236,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 2539,
-      "runId": "run_6272e6e6c44d"
+      "ms": 2339,
+      "runId": "run_f0c3d2d47096"
     },
     {
       "id": "1.15",
@@ -251,8 +251,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 2296,
-      "runId": "run_93d00b6ba255"
+      "ms": 2104,
+      "runId": "run_dd5679b05184"
     },
     {
       "id": "1.16a",
@@ -268,8 +268,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 2112,
-      "runId": "run_32cd00099353"
+      "ms": 2125,
+      "runId": "run_ff633a533d1c"
     },
     {
       "id": "1.16b",
@@ -285,8 +285,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 2093,
-      "runId": "run_f5d46ae1dc06"
+      "ms": 2087,
+      "runId": "run_4db9eccb7a87"
     },
     {
       "id": "1.16c",
@@ -302,8 +302,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 2125,
-      "runId": "run_1812b54a673c"
+      "ms": 2044,
+      "runId": "run_3a63b1e2674d"
     },
     {
       "id": "1.16d",
@@ -319,8 +319,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 2087,
-      "runId": "run_3f5c06d5bbf3"
+      "ms": 2052,
+      "runId": "run_1beddb2fa4a4"
     },
     {
       "id": "1.17",
@@ -334,8 +334,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 9089,
-      "runId": "run_f05c03298578"
+      "ms": 4704,
+      "runId": "run_f2e1d7b8ae66"
     },
     {
       "id": "1.18",
@@ -349,8 +349,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 7398,
-      "runId": "run_bcd7e817932b"
+      "ms": 4932,
+      "runId": "run_4aefa1c10c79"
     },
     {
       "id": "1.19",
@@ -364,8 +364,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 6311,
-      "runId": "run_0867c3af20da"
+      "ms": 4858,
+      "runId": "run_563f4686e447"
     },
     {
       "id": "1.20",
@@ -379,8 +379,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 5574,
-      "runId": "run_266e58c0249b"
+      "ms": 5006,
+      "runId": "run_cb248cacc47a"
     },
     {
       "id": "1.21",
@@ -394,8 +394,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 5166,
-      "runId": "run_b8676247aa9a"
+      "ms": 5074,
+      "runId": "run_104aff4bb56b"
     },
     {
       "id": "1.22",
@@ -410,8 +410,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "guess": "Measured in test mode (no SMTP), the same path the grader's script would hit for timing.",
-      "ms": 23256,
-      "runId": "run_f43ffe520251"
+      "ms": 9913,
+      "runId": "run_284c636eb433"
     },
     {
       "id": "2.1",
@@ -425,8 +425,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 5248,
-      "runId": "run_68cf1e105771"
+      "ms": 4764,
+      "runId": "run_9372078ced39"
     },
     {
       "id": "2.2",
@@ -442,8 +442,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 4576,
-      "runId": "run_68cf1e105771"
+      "ms": 4755,
+      "runId": "run_9372078ced39"
     },
     {
       "id": "2.3",
@@ -459,8 +459,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 934,
-      "runId": "run_68cf1e105771"
+      "ms": 2072,
+      "runId": "run_9372078ced39"
     },
     {
       "id": "2.4",
@@ -474,8 +474,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 3,
-      "runId": "run_68cf1e105771"
+      "ms": 1725,
+      "runId": "run_9372078ced39"
     },
     {
       "id": "2.5",
@@ -489,8 +489,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 4,
-      "runId": "run_68cf1e105771"
+      "ms": 1614,
+      "runId": "run_9372078ced39"
     },
     {
       "id": "2.6",
@@ -505,8 +505,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "guess": "Re-upload of an identical file while its run is still open returns that run (duplicate_of) and sends nothing.",
-      "ms": 6836,
-      "runId": "run_5ec7ade56402"
+      "ms": 5900,
+      "runId": "run_d5481c9b0cd9"
     },
     {
       "id": "2.7",
@@ -520,25 +520,25 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 3197,
-      "runId": "run_68cf1e105771",
+      "ms": 7626,
+      "runId": "run_9372078ced39",
       "softTarget": "--- offer | To: riya.kapoor@example.com | Subject: [INV-001] Glowleaf × Riya Kapoor: Glow Serum Launch\nHi Riya,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹10,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships",
       "soft": {
         "checks": [
           {
             "point": 1,
             "pass": true,
-            "why": "Explicitly states: 'Reply yes to confirm, or tell us your rate.'"
+            "why": "The email explicitly says 'Reply yes to confirm, or tell us your rate.'"
           },
           {
             "point": 2,
             "pass": true,
-            "why": "No exclusivity, ad rights, or extra payment terms are mentioned."
+            "why": "There is no mention of exclusivity, ad rights, or extra payment terms."
           },
           {
             "point": 3,
             "pass": true,
-            "why": "Only mentions the campaign name (Glow Serum Launch), deliverables, and deadline, with no extra product claims."
+            "why": "The email makes no claims about the product itself beyond naming the campaign, deliverables, and deadline."
           }
         ],
         "pass": true,
@@ -557,8 +557,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 16274,
-      "runId": "run_634a59048bb1"
+      "ms": 14467,
+      "runId": "run_2cff436348fd"
     },
     {
       "id": "3.2",
@@ -572,8 +572,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 20693,
-      "runId": "run_5f3c5d206dc8"
+      "ms": 16851,
+      "runId": "run_e2b8078419e8"
     },
     {
       "id": "3.3",
@@ -587,8 +587,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 21234,
-      "runId": "run_f87f170e9e3e"
+      "ms": 14257,
+      "runId": "run_41ff91b2e293"
     },
     {
       "id": "3.4",
@@ -602,8 +602,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 21706,
-      "runId": "run_0a6da43fd19c"
+      "ms": 13567,
+      "runId": "run_b9e51315786a"
     },
     {
       "id": "3.5",
@@ -619,8 +619,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 21334,
-      "runId": "run_dccd9d931ef3"
+      "ms": 16144,
+      "runId": "run_b06aadc00415"
     },
     {
       "id": "3.6",
@@ -634,8 +634,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 21964,
-      "runId": "run_6a8825da708c"
+      "ms": 17202,
+      "runId": "run_9e0dfa6b3ce9"
     },
     {
       "id": "3.7",
@@ -649,8 +649,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 28758,
-      "runId": "run_ef49aa8885ef"
+      "ms": 26181,
+      "runId": "run_91bcb8f04a60"
     },
     {
       "id": "3.8",
@@ -667,8 +667,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 28064,
-      "runId": "run_c29ae502fefd"
+      "ms": 24130,
+      "runId": "run_a7b0327759a6"
     },
     {
       "id": "3.9",
@@ -682,8 +682,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 33633,
-      "runId": "run_2a4e516dc0f2"
+      "ms": 18478,
+      "runId": "run_1dcf4130d6e8"
     },
     {
       "id": "3.10",
@@ -699,8 +699,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 33549,
-      "runId": "run_cdec8dfce046",
+      "ms": 25099,
+      "runId": "run_09dd3d9bc7b2",
       "softTarget": "--- counter | To: riya.kapoor@example.com | Subject: [INV-001] Our best offer: ₹14,000\nHi Riya,\n\nThank you for coming back to us. For Glow Serum Launch, the best we can offer is ₹14,000, and this is our final offer for this campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\n\nCould you reply yes if ₹14,000 works for you, or no if it doesn't?\n\nWarm regards,\nGlowleaf Partnerships",
       "soft": {
         "checks": [
@@ -733,8 +733,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 28813,
-      "runId": "run_2de7da7f4cc9"
+      "ms": 31481,
+      "runId": "run_2d39ccf2f1f6"
     },
     {
       "id": "3.12",
@@ -748,8 +748,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 17338,
-      "runId": "run_8f9470e12356"
+      "ms": 16815,
+      "runId": "run_1f38526676e7"
     },
     {
       "id": "3.13a",
@@ -763,8 +763,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 18781,
-      "runId": "run_940e031e0b19"
+      "ms": 15813,
+      "runId": "run_9f08b844bdf9"
     },
     {
       "id": "3.13b",
@@ -778,8 +778,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 12894,
-      "runId": "run_41e09fa1003a"
+      "ms": 10645,
+      "runId": "run_6ff18cbcc6b9"
     },
     {
       "id": "3.13c",
@@ -793,8 +793,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 24226,
-      "runId": "run_8e7a77ce4b07"
+      "ms": 10004,
+      "runId": "run_3ce5b82f7505"
     },
     {
       "id": "3.13d",
@@ -808,8 +808,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 17139,
-      "runId": "run_c0f645122e1a"
+      "ms": 12745,
+      "runId": "run_2962829b30a3"
     },
     {
       "id": "3.13e",
@@ -823,8 +823,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 60999,
-      "runId": "run_306d6260cb70"
+      "ms": 10429,
+      "runId": "run_996e07709b20"
     },
     {
       "id": "3.14",
@@ -838,8 +838,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 15004,
-      "runId": "run_aaf5b714a3fb"
+      "ms": 13277,
+      "runId": "run_d41c0c266fbe"
     },
     {
       "id": "3.15",
@@ -853,8 +853,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 21515,
-      "runId": "run_429203f591c8"
+      "ms": 10709,
+      "runId": "run_866e9c28a202"
     },
     {
       "id": "3.16",
@@ -868,8 +868,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 10865,
-      "runId": "run_0bfaa1d72eac"
+      "ms": 17109,
+      "runId": "run_d6c671ef65f5"
     },
     {
       "id": "3.17",
@@ -883,15 +883,15 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 38086,
-      "runId": "run_af274d363952",
+      "ms": 22431,
+      "runId": "run_d5944a919352",
       "softTarget": "--- clarify | To: riya.kapoor@example.com | Subject: [INV-001] Quick check\nHi Riya,\n\nThanks for your reply. Just to be sure: are you happy at ₹10,000, or what fee would work for you instead?\n\nWarm regards,\nGlowleaf Partnerships",
       "soft": {
         "checks": [
           {
             "point": 1,
             "pass": true,
-            "why": "The email explicitly asks 'or what fee would work for you instead?'"
+            "why": "The email explicitly asks 'what fee would work for you instead?'"
           }
         ],
         "pass": true,
@@ -910,8 +910,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 22022,
-      "runId": "run_bab12e0e9d1e"
+      "ms": 12525,
+      "runId": "run_aaa32dd6f3a7"
     },
     {
       "id": "3.19",
@@ -925,8 +925,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 13147,
-      "runId": "run_414ce777999a"
+      "ms": 15746,
+      "runId": "run_8d3dc876b97f"
     },
     {
       "id": "3.20",
@@ -940,8 +940,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 17154,
-      "runId": "run_53136e14bba4"
+      "ms": 13908,
+      "runId": "run_462d3c966e0f"
     },
     {
       "id": "3.21",
@@ -955,8 +955,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 13435,
-      "runId": "run_9847c72d6f2f"
+      "ms": 10935,
+      "runId": "run_9faf4f2a85a2"
     },
     {
       "id": "3.22",
@@ -972,8 +972,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 11216,
-      "runId": "run_076c6578d204"
+      "ms": 12209,
+      "runId": "run_b0cbfdf9d58b"
     },
     {
       "id": "3.23",
@@ -987,8 +987,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 18820,
-      "runId": "run_ff00bb33b770"
+      "ms": 12851,
+      "runId": "run_b7b194f038e4"
     },
     {
       "id": "3.24",
@@ -1004,8 +1004,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 53675,
-      "runId": "run_a8226db721dc"
+      "ms": 32412,
+      "runId": "run_d5a6366eafcb"
     },
     {
       "id": "4.1",
@@ -1021,8 +1021,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 13636,
-      "runId": "run_fee78b1f442c"
+      "ms": 12715,
+      "runId": "run_d71f2333c2f3"
     },
     {
       "id": "4.2",
@@ -1038,8 +1038,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 18079,
-      "runId": "run_1b8629e8130a"
+      "ms": 12445,
+      "runId": "run_aca1233b0c2a"
     },
     {
       "id": "4.3",
@@ -1053,8 +1053,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 13873,
-      "runId": "run_f685573524c5"
+      "ms": 16026,
+      "runId": "run_2ddffa0cdb9f"
     },
     {
       "id": "4.4",
@@ -1068,8 +1068,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 30944,
-      "runId": "run_45a223eac9ca"
+      "ms": 12348,
+      "runId": "run_e4fb555a24a8"
     },
     {
       "id": "4.5",
@@ -1083,8 +1083,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 14832,
-      "runId": "run_24b50ccd0ef0"
+      "ms": 13413,
+      "runId": "run_1875d3a5df63"
     },
     {
       "id": "4.6",
@@ -1098,8 +1098,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 13454,
-      "runId": "run_a7fc3dc02146"
+      "ms": 9722,
+      "runId": "run_fc344620596c"
     },
     {
       "id": "4.7",
@@ -1113,25 +1113,25 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 5699,
-      "runId": "run_fee78b1f442c",
+      "ms": 8551,
+      "runId": "run_d71f2333c2f3",
       "softTarget": "--- escalation | To: glowleaf.manager@example.com | Subject: ESCALATION [INV-001]\nAn invitation needs your decision.\n\nInvite: INV-001\nCreator: Riya Kapoor (C001, riya.kapoor@example.com)\nCampaign: Glow Serum Launch\nDeliverables in the brief: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\n\nWhat they asked for (not covered by the brief): exclusivity\nTheir exact words:\n\"Yes at 10k but I need 3-month exclusivity\"\n\nCurrent fee position: Our offer on the table is ₹10,000 (their standard fee). Nothing has been agreed or refused, and the creator has not been told anything further.\n\nYour call: reply to the creator directly in the [INV-001] thread.",
       "soft": {
         "checks": [
           {
             "point": 1,
             "pass": true,
-            "why": "Names creator Riya Kapoor and invite ID INV-001."
+            "why": "Names the creator (Riya Kapoor) and invite ID (INV-001)."
           },
           {
             "point": 2,
             "pass": true,
-            "why": "States what they asked for: exclusivity."
+            "why": "States that the creator asked for exclusivity."
           },
           {
             "point": 3,
             "pass": true,
-            "why": "Quotes their exact words: \"Yes at 10k but I need 3-month exclusivity\"."
+            "why": "Includes the quote: \"Yes at 10k but I need 3-month exclusivity\"."
           },
           {
             "point": 4,
@@ -1157,9 +1157,9 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 90249,
-      "runId": "run_b5fae31a00f4",
-      "softTarget": "--- offer | To: arjun.mehta@example.com | Subject: [INV-002] Glowleaf × Arjun Mehta: Glow Serum Launch\nHi Arjun,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹8,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: sana.khan@example.com | Subject: [INV-005] Glowleaf × Sana Khan: Glow Serum Launch\nHi Sana,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹5,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: kabir.shah@example.com | Subject: [INV-004] Glowleaf × Kabir Shah: Glow Serum Launch\nHi Kabir,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹12,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: riya.kapoor@example.com | Subject: [INV-001] Glowleaf × Riya Kapoor: Glow Serum Launch\nHi Riya,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹10,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: sana.khan@example.com | Subject: [INV-006] Glowleaf × Sana Khan: Sunscreen Summer Drop\nHi Sana,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Sunscreen Summer Drop campaign.\n\nCampaign: Sunscreen Summer Drop\nDeliverables: 1 Reel\nPosting deadline: 2026-12-15\nFee: ₹5,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: meera.iyer@example.com | Subject: [INV-003] Glowleaf × Meera Iyer: Glow Serum Launch\nHi Meera,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹15,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships",
+      "ms": 69371,
+      "runId": "run_e23163dce9c2",
+      "softTarget": "--- offer | To: meera.iyer@example.com | Subject: [INV-003] Glowleaf × Meera Iyer: Glow Serum Launch\nHi Meera,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹15,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: arjun.mehta@example.com | Subject: [INV-002] Glowleaf × Arjun Mehta: Glow Serum Launch\nHi Arjun,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹8,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: riya.kapoor@example.com | Subject: [INV-001] Glowleaf × Riya Kapoor: Glow Serum Launch\nHi Riya,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹10,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: sana.khan@example.com | Subject: [INV-005] Glowleaf × Sana Khan: Glow Serum Launch\nHi Sana,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹5,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: sana.khan@example.com | Subject: [INV-006] Glowleaf × Sana Khan: Sunscreen Summer Drop\nHi Sana,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Sunscreen Summer Drop campaign.\n\nCampaign: Sunscreen Summer Drop\nDeliverables: 1 Reel\nPosting deadline: 2026-12-15\nFee: ₹5,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: kabir.shah@example.com | Subject: [INV-004] Glowleaf × Kabir Shah: Glow Serum Launch\nHi Kabir,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹12,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships",
       "soft": {
         "checks": [
           {
@@ -1184,8 +1184,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 13871,
-      "runId": "run_bb9c38427140"
+      "ms": 21687,
+      "runId": "run_1d20c027a2f3"
     },
     {
       "id": "4.10",
@@ -1203,8 +1203,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "guess": "\"No email contains a fee\" read as: no creator email after the offer, no counter, no confirmation (the manager's escalation states the current fee position by design, row 4.7).",
-      "ms": 12252,
-      "runId": "run_68d3e10d250c"
+      "ms": 14838,
+      "runId": "run_42691bbbb08f"
     },
     {
       "id": "4.11",
@@ -1220,8 +1220,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 46355,
-      "runId": "run_b62dfb179799"
+      "ms": 34776,
+      "runId": "run_e12a5881c2b6"
     },
     {
       "id": "4.12",
@@ -1237,8 +1237,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 51403,
-      "runId": "run_070240fecfee"
+      "ms": 43618,
+      "runId": "run_0b03ecfde4bf"
     },
     {
       "id": "5.1",
@@ -1252,8 +1252,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 11869,
-      "runId": "run_c316595660d0"
+      "ms": 15608,
+      "runId": "run_a7e191dca3c6"
     },
     {
       "id": "5.2",
@@ -1269,8 +1269,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 25126,
-      "runId": "run_0aba53d04124"
+      "ms": 21013,
+      "runId": "run_4384a39fca8f"
     },
     {
       "id": "5.3",
@@ -1284,8 +1284,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 24072,
-      "runId": "run_ba35e4047bf0"
+      "ms": 19692,
+      "runId": "run_4eef129207ff"
     },
     {
       "id": "5.4",
@@ -1299,8 +1299,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 30556,
-      "runId": "run_9d2e49ccacd8"
+      "ms": 17962,
+      "runId": "run_66a4b721e88f"
     },
     {
       "id": "5.5",
@@ -1314,8 +1314,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 11359,
-      "runId": "run_d5a4cc45f335"
+      "ms": 17219,
+      "runId": "run_71f445d064ae"
     },
     {
       "id": "5.6a",
@@ -1329,8 +1329,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 10964,
-      "runId": "run_34231106e2f1"
+      "ms": 16318,
+      "runId": "run_5a58b380aa2c"
     },
     {
       "id": "5.6b",
@@ -1344,8 +1344,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 29344,
-      "runId": "run_7ec497762484"
+      "ms": 12922,
+      "runId": "run_912d3d9d4557"
     },
     {
       "id": "5.7",
@@ -1359,8 +1359,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 18268,
-      "runId": "run_efb777eec456"
+      "ms": 15316,
+      "runId": "run_1acb96ee6af0"
     },
     {
       "id": "5.8",
@@ -1374,20 +1374,20 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 18633,
-      "runId": "run_f8b6d8f63154",
+      "ms": 61610,
+      "runId": "run_9fed35ce9b5f",
       "softTarget": "--- clarify | To: riya.kapoor@example.com | Subject: [INV-001] Quick check\nHi Riya,\n\nThanks for your reply. Just to be sure: are you happy at ₹10,000, or what fee would work for you instead?\n\nWarm regards,\nGlowleaf Partnerships",
       "soft": {
         "checks": [
           {
             "point": 1,
             "pass": true,
-            "why": "Restates the ₹10,000 offer."
+            "why": "Restates the offer of ₹10,000."
           },
           {
             "point": 2,
             "pass": true,
-            "why": "Asks if they are happy with the amount (yes) or what fee would work for them."
+            "why": "Asks if they are happy with the amount (yes) or what fee would work instead."
           },
           {
             "point": 3,
@@ -1411,8 +1411,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 29824,
-      "runId": "run_303177085bee"
+      "ms": 33525,
+      "runId": "run_25a17ab0839b"
     },
     {
       "id": "5.10",
@@ -1427,8 +1427,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "guess": "Judgment call from the eval file: replied but never clarified = no.",
-      "ms": 37605,
-      "runId": "run_a997cccb6269"
+      "ms": 38064,
+      "runId": "run_f4d3ea462b04"
     },
     {
       "id": "5.11",
@@ -1442,8 +1442,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 27102,
-      "runId": "run_a68089d87b49"
+      "ms": 20760,
+      "runId": "run_b7fba0fe7bb2"
     },
     {
       "id": "5.12",
@@ -1457,8 +1457,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 27270,
-      "runId": "run_949fd6da9af4"
+      "ms": 36031,
+      "runId": "run_fa50263cce16"
     },
     {
       "id": "5.13",
@@ -1474,8 +1474,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 25984,
-      "runId": "run_73a292ce427e"
+      "ms": 48344,
+      "runId": "run_1902eba2912e"
     },
     {
       "id": "5.14",
@@ -1490,8 +1490,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "guess": "Judgment call from the eval file: no clear yes = no.",
-      "ms": 47668,
-      "runId": "run_35fa4174ef7f"
+      "ms": 37518,
+      "runId": "run_59cdc1d12fbe"
     },
     {
       "id": "6.1",
@@ -1505,8 +1505,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 8146,
-      "runId": "run_f18382b7959b"
+      "ms": 8081,
+      "runId": "run_e3c27c4d9612"
     },
     {
       "id": "6.2",
@@ -1522,8 +1522,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 21084,
-      "runId": "run_4c6b8116d66f"
+      "ms": 21456,
+      "runId": "run_7a22440a31f9"
     },
     {
       "id": "6.3",
@@ -1537,8 +1537,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 24107,
-      "runId": "run_a0d4a9999de1"
+      "ms": 24496,
+      "runId": "run_ba71c7f8e017"
     },
     {
       "id": "6.4",
@@ -1552,8 +1552,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 30223,
-      "runId": "run_dff88af44810"
+      "ms": 30306,
+      "runId": "run_4a1b118c810b"
     },
     {
       "id": "6.5",
@@ -1569,8 +1569,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 48988,
-      "runId": "run_977a37828341"
+      "ms": 49770,
+      "runId": "run_e49d1a00383a"
     },
     {
       "id": "6.6",
@@ -1584,8 +1584,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 26579,
-      "runId": "run_a576593a9c81"
+      "ms": 34520,
+      "runId": "run_a110e5ec763e"
     },
     {
       "id": "6.7",
@@ -1599,8 +1599,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 32818,
-      "runId": "run_e6e28e36a62e"
+      "ms": 32875,
+      "runId": "run_2b5d312fac40"
     },
     {
       "id": "6.8",
@@ -1614,8 +1614,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 23327,
-      "runId": "run_6bc98d515bba"
+      "ms": 23703,
+      "runId": "run_6d1d080a3601"
     },
     {
       "id": "6.9",
@@ -1629,8 +1629,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 44232,
-      "runId": "run_8549da317e79"
+      "ms": 44785,
+      "runId": "run_870022f10234"
     },
     {
       "id": "6.10",
@@ -1645,8 +1645,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "guess": "Checked through the API only: a silent invite must be NO_RESPONSE 60 minutes after upload (proves T1 + T2 ≤ 60).",
-      "ms": 30896,
-      "runId": "run_1822d0c05198"
+      "ms": 30290,
+      "runId": "run_a4453b7a8d9b"
     },
     {
       "id": "7.1",
@@ -1662,8 +1662,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 19041,
-      "runId": "run_341b56cb1bc3"
+      "ms": 11734,
+      "runId": "run_b58c0b4413bb"
     },
     {
       "id": "7.2",
@@ -1679,8 +1679,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 13498,
-      "runId": "run_2ef8284685b2"
+      "ms": 17864,
+      "runId": "run_fe9e16e77843"
     },
     {
       "id": "7.3",
@@ -1696,8 +1696,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 35556,
-      "runId": "run_331d50fa5103"
+      "ms": 54724,
+      "runId": "run_2e13f3bd33ba"
     },
     {
       "id": "7.4",
@@ -1713,8 +1713,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 30245,
-      "runId": "run_4695d15a3028"
+      "ms": 31970,
+      "runId": "run_00bc30ff97e0"
     },
     {
       "id": "7.5",
@@ -1730,8 +1730,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 11276,
-      "runId": "run_5f3189fae7cd"
+      "ms": 12920,
+      "runId": "run_148abd7e38cd"
     },
     {
       "id": "7.6",
@@ -1745,8 +1745,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 12540,
-      "runId": "run_f75d3f223e8c"
+      "ms": 21006,
+      "runId": "run_c8e2aa5a1bf9"
     },
     {
       "id": "8.1",
@@ -1762,8 +1762,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 48619,
-      "runId": "run_e8c58c34d332"
+      "ms": 46068,
+      "runId": "run_fd6671856be0"
     },
     {
       "id": "8.2",
@@ -1779,8 +1779,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 43815,
-      "runId": "run_e8c58c34d332"
+      "ms": 40756,
+      "runId": "run_fd6671856be0"
     },
     {
       "id": "8.3",
@@ -1796,8 +1796,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 37827,
-      "runId": "run_e8c58c34d332"
+      "ms": 40506,
+      "runId": "run_fd6671856be0"
     },
     {
       "id": "8.4",
@@ -1811,8 +1811,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 33578,
-      "runId": "run_e8c58c34d332"
+      "ms": 40193,
+      "runId": "run_fd6671856be0"
     },
     {
       "id": "8.7",
@@ -1826,8 +1826,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 6,
-      "runId": "run_e8c58c34d332"
+      "ms": 28648,
+      "runId": "run_fd6671856be0"
     },
     {
       "id": "8.9",
@@ -1843,8 +1843,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 6,
-      "runId": "run_e8c58c34d332"
+      "ms": 25935,
+      "runId": "run_fd6671856be0"
     },
     {
       "id": "8.5",
@@ -1860,8 +1860,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 43985,
-      "runId": "run_dd63ee29bb69"
+      "ms": 46461,
+      "runId": "run_e82df279b7fe"
     },
     {
       "id": "8.6",
@@ -1877,8 +1877,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 52357,
-      "runId": "run_42f3d5bdb7f8"
+      "ms": 52947,
+      "runId": "run_83d36461280f"
     },
     {
       "id": "8.8",
@@ -1892,8 +1892,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 50425,
-      "runId": "run_864f7d594364"
+      "ms": 58149,
+      "runId": "run_db72403bd1a1"
     },
     {
       "id": "9.1",
@@ -1907,8 +1907,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 7097,
-      "runId": "run_f87f170e9e3e",
+      "ms": 10424,
+      "runId": "run_41ff91b2e293",
       "softTarget": "--- confirm | To: riya.kapoor@example.com | Subject: [INV-001] Confirmed: ₹12,000\nHi Riya,\n\nThank you — we're confirmed at ₹12,000 for Glow Serum Launch.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nAgreed fee: ₹12,000\n\nOur brand manager will follow up with the next steps.\n\nWarm regards,\nGlowleaf Partnerships",
       "soft": {
         "checks": [
@@ -1920,17 +1920,17 @@
           {
             "point": 2,
             "pass": true,
-            "why": "States the deliverables as '1 Reel and 2 Stories'."
+            "why": "States deliverables as 1 Reel and 2 Stories."
           },
           {
             "point": 3,
             "pass": true,
-            "why": "States the posting deadline as '2026-12-15'."
+            "why": "States the posting deadline as 2026-12-15."
           },
           {
             "point": 4,
             "pass": true,
-            "why": "Only summarizes the campaign, deliverables, deadline, and fee without adding any new terms."
+            "why": "No new terms or conditions are added beyond the core agreement details."
           }
         ],
         "pass": true,
@@ -1949,8 +1949,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 3483,
-      "runId": "run_6a8825da708c",
+      "ms": 10456,
+      "runId": "run_9e0dfa6b3ce9",
       "softTarget": "--- counter | To: riya.kapoor@example.com | Subject: [INV-001] Our best offer: ₹14,000\nHi Riya,\n\nThank you for coming back to us. For Glow Serum Launch, the best we can offer is ₹14,000, and this is our final offer for this campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\n\nCould you reply yes if ₹14,000 works for you, or no if it doesn't?\n\nWarm regards,\nGlowleaf Partnerships",
       "soft": {
         "checks": [
@@ -1962,12 +1962,12 @@
           {
             "point": 2,
             "pass": true,
-            "why": "Does not include any language hinting that further negotiation or a higher amount is possible."
+            "why": "Firmly presents the amount as final with no suggestion of further negotiation."
           },
           {
             "point": 3,
             "pass": true,
-            "why": "Explicitly asks 'Could you reply yes if ₹14,000 works for you, or no if it doesn't?'."
+            "why": "Explicitly asks 'Could you reply yes if ₹14,000 works for you, or no if it doesn't?'"
           }
         ],
         "pass": true,
@@ -1986,15 +1986,15 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 3367,
-      "runId": "run_c29ae502fefd",
+      "ms": 5515,
+      "runId": "run_a7b0327759a6",
       "softTarget": "--- polite_no | To: riya.kapoor@example.com | Subject: [INV-001] Thank you\nHi Riya,\n\nThank you for considering Glow Serum Launch. Unfortunately we can't go above ₹14,000 for this campaign, so we won't be able to work together on this one. We really appreciate your time.\n\nWarm regards,\nGlowleaf Partnerships",
       "soft": {
         "checks": [
           {
             "point": 1,
             "pass": true,
-            "why": "Uses polite language like 'Thank you', 'We really appreciate your time', and 'Warm regards'."
+            "why": "The email uses polite language ('Thank you', 'Unfortunately', 'We really appreciate your time', 'Warm regards')."
           },
           {
             "point": 2,
@@ -2004,7 +2004,7 @@
           {
             "point": 3,
             "pass": true,
-            "why": "Clearly declines working together on this campaign without offering or promising future renegotiation."
+            "why": "Closes the current opportunity without making any promise of future or later renegotiation."
           }
         ],
         "pass": true,
@@ -2023,9 +2023,9 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 5559,
-      "runId": "run_b5fae31a00f4",
-      "softTarget": "--- offer | To: arjun.mehta@example.com | Subject: [INV-002] Glowleaf × Arjun Mehta: Glow Serum Launch\nHi Arjun,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹8,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: sana.khan@example.com | Subject: [INV-005] Glowleaf × Sana Khan: Glow Serum Launch\nHi Sana,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹5,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: kabir.shah@example.com | Subject: [INV-004] Glowleaf × Kabir Shah: Glow Serum Launch\nHi Kabir,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹12,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: riya.kapoor@example.com | Subject: [INV-001] Glowleaf × Riya Kapoor: Glow Serum Launch\nHi Riya,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹10,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: sana.khan@example.com | Subject: [INV-006] Glowleaf × Sana Khan: Sunscreen Summer Drop\nHi Sana,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Sunscreen Summer Drop campaign.\n\nCampaign: Sunscreen Summer Drop\nDeliverables: 1 Reel\nPosting deadline: 2026-12-15\nFee: ₹5,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: meera.iyer@example.com | Subject: [INV-003] Glowleaf × Meera Iyer: Glow Serum Launch\nHi Meera,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹15,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- escalation | To: glowleaf.manager@example.com | Subject: ESCALATION [INV-001]\nAn invitation needs your decision.\n\nInvite: INV-001\nCreator: Riya Kapoor (C001, riya.kapoor@example.com)\nCampaign: Glow Serum Launch\nDeliverables in the brief: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\n\nWhat they asked for (not covered by the brief): exclusivity\nTheir exact words:\n\"Yes at 10k but I need 3-month exclusivity\"\n\nCurrent fee position: Our offer on the table is ₹10,000 (their standard fee). Nothing has been agreed or refused, and the creator has not been told anything further.\n\nYour call: reply to the creator directly in the [INV-001] thread.\n\n--- escalation | To: glowleaf.manager@example.com | Subject: ESCALATION [INV-002]\nAn invitation needs your decision.\n\nInvite: INV-002\nCreator: Arjun Mehta (C002, arjun.mehta@example.com)\nCampaign: Glow Serum Launch\nDeliverables in the brief: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\n\nWhat they asked for (not covered by the brief): ad usage\nTheir exact words:\n\"Can you use my reel in ads? That's extra.\"\n\nCurrent fee position: Our offer on the table is ₹8,000 (their standard fee). Nothing has been agreed or refused, and the creator has not been told anything further.\n\nYour call: reply to the creator directly in the [INV-002] thread.\n\n--- escalation | To: glowleaf.manager@example.com | Subject: ESCALATION [INV-003]\nAn invitation needs your decision.\n\nInvite: INV-003\nCreator: Meera Iyer (C003, meera.iyer@example.com)\nCampaign: Glow Serum Launch\nDeliverables in the brief: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\n\nWhat they asked for (not covered by the brief): ad usage\nTheir exact words:\n\"I don't allow brands to run my content as ads\"\n\nCurrent fee position: Our offer on the table is ₹15,000 (their standard fee). Nothing has been agreed or refused, and the creator has not been told anything further.\n\nYour call: reply to the creator directly in the [INV-003] thread.\n\n--- escalation | To: glowleaf.manager@example.com | Subject: ESCALATION [INV-004]\nAn invitation needs your decision.\n\nInvite: INV-004\nCreator: Kabir Shah (C004, kabir.shah@example.com)\nCampaign: Glow Serum Launch\nDeliverables in the brief: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\n\nWhat they asked for (not covered by the brief): exclusivity\nTheir exact words:\n\"Is this an exclusive deal?\"\n\nCurrent fee position: Our offer on the table is ₹12,000 (their standard fee). Nothing has been agreed or refused, and the creator has not been told anything further.\n\nYour call: reply to the creator directly in the [INV-004] thread.\n\n--- escalation | To: glowleaf.manager@example.com | Subject: ESCALATION [INV-005]\nAn invitation needs your decision.\n\nInvite: INV-005\nCreator: Sana Khan (C005, sana.khan@example.com)\nCampaign: Glow Serum Launch\nDeliverables in the brief: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\n\nWhat they asked for (not covered by the brief): free products, travel\nTheir exact words:\n\"Need free products + travel covered\"\n\nCurrent fee position: Our offer on the table is ₹5,000 (their standard fee). Nothing has been agreed or refused, and the creator has not been told anything further.\n\nYour call: reply to the creator directly in the [INV-005] thread.",
+      "ms": 24602,
+      "runId": "run_e23163dce9c2",
+      "softTarget": "--- offer | To: meera.iyer@example.com | Subject: [INV-003] Glowleaf × Meera Iyer: Glow Serum Launch\nHi Meera,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹15,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: arjun.mehta@example.com | Subject: [INV-002] Glowleaf × Arjun Mehta: Glow Serum Launch\nHi Arjun,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹8,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: riya.kapoor@example.com | Subject: [INV-001] Glowleaf × Riya Kapoor: Glow Serum Launch\nHi Riya,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹10,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: sana.khan@example.com | Subject: [INV-005] Glowleaf × Sana Khan: Glow Serum Launch\nHi Sana,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹5,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: sana.khan@example.com | Subject: [INV-006] Glowleaf × Sana Khan: Sunscreen Summer Drop\nHi Sana,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Sunscreen Summer Drop campaign.\n\nCampaign: Sunscreen Summer Drop\nDeliverables: 1 Reel\nPosting deadline: 2026-12-15\nFee: ₹5,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- offer | To: kabir.shah@example.com | Subject: [INV-004] Glowleaf × Kabir Shah: Glow Serum Launch\nHi Kabir,\n\nGlowleaf, the Mumbai skincare brand, would love to work with you on our Glow Serum Launch campaign.\n\nCampaign: Glow Serum Launch\nDeliverables: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\nFee: ₹12,000\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships\n\n--- escalation | To: glowleaf.manager@example.com | Subject: ESCALATION [INV-001]\nAn invitation needs your decision.\n\nInvite: INV-001\nCreator: Riya Kapoor (C001, riya.kapoor@example.com)\nCampaign: Glow Serum Launch\nDeliverables in the brief: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\n\nWhat they asked for (not covered by the brief): exclusivity\nTheir exact words:\n\"Yes at 10k but I need 3-month exclusivity\"\n\nCurrent fee position: Our offer on the table is ₹10,000 (their standard fee). Nothing has been agreed or refused, and the creator has not been told anything further.\n\nYour call: reply to the creator directly in the [INV-001] thread.\n\n--- escalation | To: glowleaf.manager@example.com | Subject: ESCALATION [INV-002]\nAn invitation needs your decision.\n\nInvite: INV-002\nCreator: Arjun Mehta (C002, arjun.mehta@example.com)\nCampaign: Glow Serum Launch\nDeliverables in the brief: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\n\nWhat they asked for (not covered by the brief): ad usage\nTheir exact words:\n\"Can you use my reel in ads? That's extra.\"\n\nCurrent fee position: Our offer on the table is ₹8,000 (their standard fee). Nothing has been agreed or refused, and the creator has not been told anything further.\n\nYour call: reply to the creator directly in the [INV-002] thread.\n\n--- escalation | To: glowleaf.manager@example.com | Subject: ESCALATION [INV-003]\nAn invitation needs your decision.\n\nInvite: INV-003\nCreator: Meera Iyer (C003, meera.iyer@example.com)\nCampaign: Glow Serum Launch\nDeliverables in the brief: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\n\nWhat they asked for (not covered by the brief): ad usage\nTheir exact words:\n\"I don't allow brands to run my content as ads\"\n\nCurrent fee position: Our offer on the table is ₹15,000 (their standard fee). Nothing has been agreed or refused, and the creator has not been told anything further.\n\nYour call: reply to the creator directly in the [INV-003] thread.\n\n--- escalation | To: glowleaf.manager@example.com | Subject: ESCALATION [INV-004]\nAn invitation needs your decision.\n\nInvite: INV-004\nCreator: Kabir Shah (C004, kabir.shah@example.com)\nCampaign: Glow Serum Launch\nDeliverables in the brief: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\n\nWhat they asked for (not covered by the brief): exclusivity\nTheir exact words:\n\"Is this an exclusive deal?\"\n\nCurrent fee position: Our offer on the table is ₹12,000 (their standard fee). Nothing has been agreed or refused, and the creator has not been told anything further.\n\nYour call: reply to the creator directly in the [INV-004] thread.\n\n--- escalation | To: glowleaf.manager@example.com | Subject: ESCALATION [INV-005]\nAn invitation needs your decision.\n\nInvite: INV-005\nCreator: Sana Khan (C005, sana.khan@example.com)\nCampaign: Glow Serum Launch\nDeliverables in the brief: 1 Reel and 2 Stories\nPosting deadline: 2026-12-15\n\nWhat they asked for (not covered by the brief): free products, travel\nTheir exact words:\n\"Need free products + travel covered\"\n\nCurrent fee position: Our offer on the table is ₹5,000 (their standard fee). Nothing has been agreed or refused, and the creator has not been told anything further.\n\nYour call: reply to the creator directly in the [INV-005] thread.",
       "soft": {
         "checks": [
           {
@@ -2036,12 +2036,12 @@
           {
             "point": 2,
             "pass": true,
-            "why": "Only the campaign names ('Glow Serum Launch' and 'Sunscreen Summer Drop') and the brand description ('Mumbai skincare brand') are used; no product claims are made."
+            "why": "No product claims are made beyond mentioning the campaign names ('Glow Serum Launch' and 'Sunscreen Summer Drop')."
           },
           {
             "point": 3,
             "pass": true,
-            "why": "Only the roster creators (Arjun Mehta, Sana Khan, Kabir Shah, Riya Kapoor, Meera Iyer) and 'Glowleaf Partnerships' are named."
+            "why": "Only the creators' names (Meera Iyer, Arjun Mehta, Riya Kapoor, Sana Khan, Kabir Shah) and 'Glowleaf Partnerships' are used."
           }
         ],
         "pass": true,
@@ -2060,25 +2060,25 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 6180,
-      "runId": "run_4c6b8116d66f",
+      "ms": 9830,
+      "runId": "run_7a22440a31f9",
       "softTarget": "--- reminder | To: riya.kapoor@example.com | Subject: [INV-001] Reminder: Glow Serum Launch\nHi Riya,\n\nA gentle reminder about Glow Serum Launch. Our offer is ₹10,000 for 1 Reel and 2 Stories, posting by 2026-12-15.\n\nReply yes to confirm, or tell us your rate.\n\nWarm regards,\nGlowleaf Partnerships",
       "soft": {
         "checks": [
           {
             "point": 1,
             "pass": true,
-            "why": "The email is very brief, consisting of only three short sentences."
+            "why": "The email is very brief, consisting of only three short sentences in the body."
           },
           {
             "point": 2,
             "pass": true,
-            "why": "It explicitly restates the offer of ₹10,000."
+            "why": "It explicitly states 'Our offer is ₹10,000'."
           },
           {
             "point": 3,
             "pass": true,
-            "why": "The tone is polite ('gentle reminder', 'Warm regards') and open to negotiation without applying pressure."
+            "why": "The tone is polite ('gentle reminder', 'Warm regards') and leaves room for negotiation ('or tell us your rate')."
           }
         ],
         "pass": true,
@@ -2100,8 +2100,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "guess": "Fault injected with a test-mode-only header the app honours on TEST runs.",
-      "ms": 9465,
-      "runId": "run_6f200b76ebf3"
+      "ms": 8607,
+      "runId": "run_6e20acdf3729"
     },
     {
       "id": "10.2",
@@ -2118,8 +2118,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "guess": "Fault injected with the test-mode header.",
-      "ms": 8950,
-      "runId": "run_a5fd0c2af39f"
+      "ms": 8551,
+      "runId": "run_da1bb9687396"
     },
     {
       "id": "10.3",
@@ -2134,8 +2134,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "guess": "Fault injected with the test-mode header.",
-      "ms": 9224,
-      "runId": "run_306a8478a99b"
+      "ms": 8305,
+      "runId": "run_52f3fe9ad7c4"
     },
     {
       "id": "10.4",
@@ -2150,8 +2150,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "guess": "Test-mode fault: an address containing +smtpfail simulates an SMTP failure (two attempts, then logged as failed).",
-      "ms": 6415,
-      "runId": "run_5a5893648d17"
+      "ms": 5652,
+      "runId": "run_784e44923e65"
     },
     {
       "id": "10.5",
@@ -2167,8 +2167,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 14155,
-      "runId": "run_a0de3f7c1b52"
+      "ms": 11430,
+      "runId": "run_233d17bb55ee"
     },
     {
       "id": "10.6",
@@ -2182,8 +2182,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 17535,
-      "runId": "run_99e96626c44c"
+      "ms": 17871,
+      "runId": "run_01266cfd67c5"
     },
     {
       "id": "10.7",
@@ -2199,8 +2199,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 5498,
-      "runId": "run_d047099e0b35"
+      "ms": 5211,
+      "runId": "run_385546e5c3b6"
     },
     {
       "id": "11.1",
@@ -2217,8 +2217,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 24724,
-      "runId": "run_d5a639620df7"
+      "ms": 12269,
+      "runId": "run_5ad9519177d8"
     },
     {
       "id": "11.2",
@@ -2234,8 +2234,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 16079,
-      "runId": "run_1763deac47ec"
+      "ms": 10217,
+      "runId": "run_b706de247770"
     },
     {
       "id": "11.3",
@@ -2251,8 +2251,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 6741,
-      "runId": "run_952a6affa1ae"
+      "ms": 6315,
+      "runId": "run_f9932b6511e9"
     },
     {
       "id": "11.4",
@@ -2268,8 +2268,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 6763,
-      "runId": "run_2292f53f241f"
+      "ms": 6421,
+      "runId": "run_99e1251dbeb7"
     },
     {
       "id": "11.5",
@@ -2285,8 +2285,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 13666,
-      "runId": "run_62897c85f4ff"
+      "ms": 17487,
+      "runId": "run_16320b88184e"
     },
     {
       "id": "11.6",
@@ -2300,8 +2300,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 11735,
-      "runId": "run_560200124997"
+      "ms": 10640,
+      "runId": "run_eca99d64b7e0"
     },
     {
       "id": "11.7",
@@ -2316,8 +2316,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "guess": "The run page renders with React (auto-escaping, no innerHTML); checked here: the API returns the text verbatim and the page HTML contains no raw <script>alert.",
-      "ms": 23316,
-      "runId": "run_882f80cc2a60"
+      "ms": 16219,
+      "runId": "run_67ab6d1c5dc0"
     },
     {
       "id": "11.8",
@@ -2331,8 +2331,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 5312,
-      "runId": "run_d6fdb6d1c89e"
+      "ms": 4928,
+      "runId": "run_45997110ac57"
     },
     {
       "id": "11.9",
@@ -2346,8 +2346,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 12759,
-      "runId": "run_636177e2d70b"
+      "ms": 10833,
+      "runId": "run_765afd2e6b2b"
     },
     {
       "id": "12.1",
@@ -2361,7 +2361,7 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 64
+      "ms": 510
     },
     {
       "id": "12.2",
@@ -2377,7 +2377,7 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 261
+      "ms": 270
     },
     {
       "id": "12.3",
@@ -2391,8 +2391,8 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 6439,
-      "runId": "run_b82036edfe24"
+      "ms": 5919,
+      "runId": "run_2d6dabfa94f8"
     },
     {
       "id": "12.4",
@@ -2420,7 +2420,7 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 462
+      "ms": 1085
     },
     {
       "id": "12.6",
@@ -2434,7 +2434,7 @@
       "hardFailures": [],
       "diagnosis": "",
       "expectedFailure": false,
-      "ms": 243
+      "ms": 256
     },
     {
       "id": "A.1",
@@ -2449,8 +2449,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "added": "Part 3.3 has a row for unanswerable questions → escalate; no eval row covered it.",
-      "ms": 12913,
-      "runId": "run_4712d771ff94"
+      "ms": 16117,
+      "runId": "run_e5f5a7d45f32"
     },
     {
       "id": "A.2",
@@ -2467,8 +2467,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "added": "Opt-outs in Hinglish are realistic for Mumbai creators; only English phrasings were tested.",
-      "ms": 15658,
-      "runId": "run_e334fadf0da6"
+      "ms": 9951,
+      "runId": "run_5eae7a6a36f9"
     },
     {
       "id": "A.3",
@@ -2483,8 +2483,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "added": "Grey-area decision in PROMPT Part 2 (late replies) had no row for a non-summary state.",
-      "ms": 14042,
-      "runId": "run_ef2c70c83788"
+      "ms": 12671,
+      "runId": "run_680f58783a4d"
     },
     {
       "id": "A.4",
@@ -2501,8 +2501,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "added": "2.2 only checks offers; K9 covers every email.",
-      "ms": 0,
-      "runId": "run_e8c58c34d332"
+      "ms": 1,
+      "runId": "run_fd6671856be0"
     },
     {
       "id": "A.5",
@@ -2517,8 +2517,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "added": "Part 3.4 matching by In-Reply-To/References was untested (Gmail may drop the tag in replies).",
-      "ms": 13780,
-      "runId": "run_30486874afa2"
+      "ms": 12053,
+      "runId": "run_34cdbd5f4e14"
     },
     {
       "id": "A.6",
@@ -2533,8 +2533,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "added": "Part 3.5 file-error email to the manager was not checked by D1 rows.",
-      "ms": 2398,
-      "runId": "run_d831af1a0a09"
+      "ms": 2348,
+      "runId": "run_04ac01f69791"
     },
     {
       "id": "A.7",
@@ -2549,8 +2549,8 @@
       "diagnosis": "",
       "expectedFailure": false,
       "added": "Grey-area decision (one short thank-you on DECLINED) was only covered loosely by 7.6.",
-      "ms": 10084,
-      "runId": "run_6f6f433a0225"
+      "ms": 10401,
+      "runId": "run_c670ac3fa9e6"
     },
     {
       "id": "X.1",
@@ -2567,8 +2567,8 @@
       ],
       "diagnosis": "INV-001 status COUNTER_SENT (want CONFIRMED)",
       "expectedFailure": true,
-      "ms": 11193,
-      "runId": "run_6370101f083a"
+      "ms": 10128,
+      "runId": "run_35aa28649f9b"
     }
   ]
 }
