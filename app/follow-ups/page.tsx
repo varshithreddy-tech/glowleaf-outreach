@@ -29,7 +29,7 @@ export default function FollowUps() {
         ))}
       </div>
       {error && <div className="errors">{error}</div>}
-      <InviteTable rows={list} cols={["invite", "creator", "campaign", "status", "offer", "action", "activity", "mode"]} empty={<EmptyStage text={`No invites in “${group.label}”.`} />} />
+      <InviteTable rows={list} cols={["invite", "creator", "campaign", "status", "offer", "action", "activity"]} empty={<EmptyStage text={`No invites in “${group.label}”.`} />} />
     </>
   );
 }

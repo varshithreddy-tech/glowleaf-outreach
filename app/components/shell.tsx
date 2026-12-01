@@ -26,7 +26,7 @@ export interface Dash {
 }
 
 interface Ctx { mode: Mode; setMode: (m: Mode) => void; dash: Dash | null; refresh: () => void; }
-const AppCtx = createContext<Ctx>({ mode: "all", setMode: () => {}, dash: null, refresh: () => {} });
+const AppCtx = createContext<Ctx>({ mode: "live", setMode: () => {}, dash: null, refresh: () => {} });
 export const useApp = () => useContext(AppCtx);
 
 export const STEPS = [
@@ -49,19 +49,10 @@ function titleFor(path: string): { crumb: string; title: string } {
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname() || "/";
-  const [mode, setModeState] = useState<Mode>("all");
+  // The tool is live-only: every page shows real (live) campaigns.
+  const mode: Mode = "live";
+  const setMode = () => {};
   const [dash, setDash] = useState<Dash | null>(null);
-
-  useEffect(() => {
-    try {
-      const m = localStorage.getItem("glowleaf.mode");
-      if (m === "live" || m === "test" || m === "all") setModeState(m);
-    } catch {}
-  }, []);
-  const setMode = (m: Mode) => {
-    setModeState(m);
-    try { localStorage.setItem("glowleaf.mode", m); } catch {}
-  };
   const refresh = useCallback(async () => {
     try {
       const r = await fetch(`/api/dashboard?mode=${mode}`, { cache: "no-store" });
@@ -120,13 +111,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <h1 className="page-title">{title}</h1>
             </div>
             <div className="row" style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-              <div className="seg" role="group" aria-label="Show runs">
-                {(["all", "live", "test"] as Mode[]).map((m) => (
-                  <button key={m} className={mode === m ? "on" : ""} onClick={() => setMode(m)}>
-                    {m === "all" ? "All runs" : m === "live" ? "Live" : "Test"}
-                  </button>
-                ))}
-              </div>
               <button className="btn ghost sm" onClick={refresh} title="Refresh numbers"><Icon name="refresh" size={15} /> Refresh</button>
               <Link href="/" className="btn sm"><Icon name="plus" size={15} /> New campaign</Link>
             </div>

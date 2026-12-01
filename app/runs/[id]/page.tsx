@@ -3,7 +3,7 @@ import Link from "next/link";
 import { use, useCallback, useEffect, useState } from "react";
 import { useApp } from "../../components/shell";
 import { Icon } from "../../components/icons";
-import { StatusPill, ModePill, OutcomeProgress, inr, ist, Empty } from "../../components/ui";
+import { StatusPill, OutcomeProgress, inr, ist, Empty } from "../../components/ui";
 import { ACTION_LABEL } from "../../components/invites";
 
 interface Invite {
@@ -19,7 +19,7 @@ interface RunView {
   poll: { ok?: boolean; error?: string; skipped?: string; handled?: number } | null; error?: string;
 }
 
-type Tab = "overview" | "creators" | "threads" | "manager" | "summary" | "simulate";
+type Tab = "overview" | "creators" | "threads" | "manager" | "summary";
 const FINAL = ["CONFIRMED", "DECLINED", "NO_RESPONSE", "ESCALATED"];
 const MANAGER_KINDS = ["escalation", "late_reply", "summary", "file_error"];
 
@@ -31,8 +31,6 @@ export default function RunPage({ params }: { params: Promise<{ id: string }> })
   const [msg, setMsg] = useState("");
   const [tab, setTab] = useState<Tab>("overview");
   const [sel, setSel] = useState<string>("");
-  const [simBody, setSimBody] = useState("");
-  const [busy, setBusy] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -62,36 +60,6 @@ export default function RunPage({ params }: { params: Promise<{ id: string }> })
     return () => clearInterval(timer);
   }, [load]);
 
-  async function simulate() {
-    if (!sel || !simBody.trim()) return;
-    setBusy(true);
-    setMsg("Reading the reply…");
-    try {
-      const r = await fetch(`/api/runs/${id}/simulate`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ invite_id: sel, body: simBody }) });
-      const j = await r.json();
-      setMsg(j.error ? "Error: " + j.error : `${j.invite_id}: read as ${j.intent ?? "-"} → ${ACTION_LABEL[(j.action ?? "").toLowerCase()] ?? j.action ?? "-"} → ${j.status ?? "-"}${j.fee ? " (" + inr(j.fee) + ")" : ""}`);
-      setSimBody("");
-      await load();
-      refreshDash();
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function fastForward() {
-    setBusy(true);
-    setMsg("Moving the clock forward 30 minutes…");
-    try {
-      const r = await fetch(`/api/runs/${id}/fast-forward`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ minutes: 30 }) });
-      const j = await r.json();
-      setMsg(j.error ? "Error: " + j.error : "Clock moved forward 30 minutes; reminders and closes ran.");
-      await load();
-      refreshDash();
-    } finally {
-      setBusy(false);
-    }
-  }
-
   if (!run) return <div className="card"><div className="empty">{msg || "Loading campaign…"}</div></div>;
   if (run.error) return <div className="card"><Empty title="Campaign not found">{run.error} <Link href="/campaigns">Back to campaigns</Link></Empty></div>;
 
@@ -116,7 +84,6 @@ export default function RunPage({ params }: { params: Promise<{ id: string }> })
     ["threads", "Conversations", null],
     ["manager", "Manager emails", managerMail.length],
     ["summary", "Summary", run.summaries.length ? run.summaries.length : null],
-    ...(run.mode === "test" && run.status !== "rejected" ? ([["simulate", "Simulate replies", null]] as [Tab, string, null][]) : []),
   ];
   const openThread = (iv: string) => { setSel(iv); setTab("threads"); };
 
@@ -133,7 +100,6 @@ export default function RunPage({ params }: { params: Promise<{ id: string }> })
             </div>
           </div>
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-            <ModePill mode={run.mode} />
             <span className={`pill ${run.status === "complete" ? "t-mint" : run.status === "rejected" ? "t-rose" : "t-sky"}`}>{run.status.replace("_", " ")}</span>
             <button className="btn ghost sm" onClick={load} disabled={loading}><Icon name="inbox" size={14} /> {loading ? "Checking…" : "Check inbox now"}</button>
           </div>
@@ -246,15 +212,12 @@ export default function RunPage({ params }: { params: Promise<{ id: string }> })
                       <div key={k} className={"mail " + m.dir}>
                         <div className="meta">
                           {m.dir === "out" ? <>Agent → {m.to} · {ACTION_LABEL[m.kind] ?? m.kind}</> : <>Creator ({m.from}) · {m.kind === "auto_reply" ? "auto-reply (ignored)" : "reply"}</>}
-                          {" · "}{ist(m.t)}{m.dir === "out" && m.delivery ? ` · ${m.delivery === "sent" ? "emailed" : m.delivery === "recorded" ? "test outbox" : m.delivery}` : ""}{m.error ? ` · ${m.error}` : ""}
+                          {" · "}{ist(m.t)}{m.dir === "out" && m.delivery ? ` · ${m.delivery === "sent" ? "emailed" : m.delivery}` : ""}{m.error ? ` · ${m.error}` : ""}
                         </div>
                         <div className="subj">{m.subject}</div>
                         <pre>{m.body}</pre>
                       </div>
                     ))}
-                    {run.mode === "test" && !FINAL.includes(selInv.status) && (
-                      <button className="btn soft sm" style={{ marginTop: 8 }} onClick={() => setTab("simulate")}><Icon name="reply" size={14} /> Simulate a reply from {selInv.creator_name}</button>
-                    )}
                   </>
                 ) : <Empty title="Pick an invite on the left" />}
               </div>
@@ -267,7 +230,7 @@ export default function RunPage({ params }: { params: Promise<{ id: string }> })
               <div className="sub">Escalations, late replies and the summary. These never go to creators.</div>
               {managerMail.length === 0 ? <Empty title="None yet">Escalations and the summary will appear here.</Empty> : managerMail.map((m, k) => (
                 <div key={k} className="mail out">
-                  <div className="meta">→ {m.to} · {m.kind === "escalation" ? "Escalation" : m.kind === "late_reply" ? "Reply after final status" : m.kind === "summary" ? "Summary" : m.kind} · {ist(m.sent_at)} · {m.delivery === "sent" ? "emailed" : "test outbox"}</div>
+                  <div className="meta">→ {m.to} · {m.kind === "escalation" ? "Escalation" : m.kind === "late_reply" ? "Reply after final status" : m.kind === "summary" ? "Summary" : m.kind} · {ist(m.sent_at)} · {m.delivery === "sent" ? "emailed" : m.delivery}</div>
                   <div className="subj">{m.subject}</div>
                   <pre>{m.body}</pre>
                   {m.invite_id && <button className="btn ghost sm" style={{ marginTop: 10 }} onClick={() => openThread(m.invite_id!)}>Open {m.invite_id} conversation</button>}
@@ -289,33 +252,6 @@ export default function RunPage({ params }: { params: Promise<{ id: string }> })
             </div>
           )}
 
-          {tab === "simulate" && run.mode === "test" && (
-            <div className="grid g3">
-              <div className="card demo span2">
-                <h3>DEMO — simulated creator reply</h3>
-                <div className="sub">Test mode only. The reply goes through the same handler as real email. Nothing is actually sent.</div>
-                <label className="small muted">Invite</label>
-                <div style={{ margin: "4px 0 10px" }}>
-                  <select value={sel} onChange={(e) => setSel(e.target.value)} style={{ minWidth: 280 }}>
-                    {inv.map((i) => <option key={i.invite_id} value={i.invite_id}>{i.invite_id} · {i.creator_name ?? i.creator_id} ({i.status})</option>)}
-                  </select>
-                </div>
-                <textarea placeholder='e.g. "Can you do 12k?"' value={simBody} onChange={(e) => setSimBody(e.target.value)} />
-                <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
-                  <button className="btn" onClick={simulate} disabled={!simBody.trim() || busy}><Icon name="reply" size={14} /> Send simulated reply</button>
-                  <button className="btn ghost" onClick={fastForward} disabled={busy}><Icon name="forward" size={14} /> Fast-forward 30 min</button>
-                  <button className="btn ghost" onClick={() => setTab("threads")}><Icon name="mail" size={14} /> See conversation</button>
-                </div>
-              </div>
-              <div className="card">
-                <h3>Try these</h3>
-                <div className="sub">Click one to put it in the box.</div>
-                {["Yes, happy to do it!", "Can you do 12k?", "₹20,000", "OK 14k works", "Yes at 10k but I need 3-month exclusivity", "What's the posting deadline?", "Maybe", "Please stop emailing me", "No thanks, I'll pass on this one."].map((x) => (
-                  <button key={x} className="btn soft sm" style={{ margin: "0 6px 6px 0" }} onClick={() => setSimBody(x)}>{x}</button>
-                ))}
-              </div>
-            </div>
-          )}
         </>
       )}
     </>

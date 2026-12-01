@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useApp, STEPS } from "../components/shell";
-import { Kpi, inr, pct, ago, ModePill, OutcomeProgress, Empty } from "../components/ui";
+import { Kpi, inr, pct, ago, OutcomeProgress, Empty } from "../components/ui";
 import { Funnel, OutcomeBar, ActivityBars } from "../components/charts";
 import { Icon } from "../components/icons";
 import { ACTION_LABEL } from "../components/invites";
@@ -82,7 +82,7 @@ export default function Overview() {
                       {a.direction === "in" ? `Reply from ${a.who}` : ACTION_LABEL[a.kind] ?? a.kind}
                     </span>
                     <span className="small muted" style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.subject}</span>
-                    <span className="small muted">{ago(a.at)} · {a.mode === "live" ? "Live" : "Test"}</span>
+                    <span className="small muted">{ago(a.at)}</span>
                   </span>
                 </Link>
               ))}
@@ -99,12 +99,11 @@ export default function Overview() {
         {dash.campaigns.length === 0 ? <Empty title="No campaigns yet"><Link href="/">Upload your first roster</Link></Empty> : (
           <div className="tablewrap">
             <table>
-              <thead><tr><th>Campaign</th><th>Run</th><th>Invites</th><th style={{ width: "28%" }}>Progress</th><th className="num">Confirmed</th><th className="num">Spend</th><th>Uploaded</th></tr></thead>
+              <thead><tr><th>Campaign</th><th>Invites</th><th style={{ width: "28%" }}>Progress</th><th className="num">Confirmed</th><th className="num">Spend</th><th>Uploaded</th></tr></thead>
               <tbody>
                 {dash.campaigns.slice(0, 5).map((c) => (
                   <tr key={c.run_id} className="click" onClick={() => (window.location.href = `/runs/${c.run_id}`)}>
                     <td><b>{c.campaign ?? (c.run_status === "rejected" ? "Rejected upload" : "—")}</b><div className="small muted">{c.file_name}</div></td>
-                    <td><ModePill mode={c.mode} /></td>
                     <td>{c.invites}</td>
                     <td>{c.run_status === "rejected" ? <span className="pill t-rose">Rejected</span> : <OutcomeProgress c={c} />}</td>
                     <td className="num">{c.confirmed}</td>

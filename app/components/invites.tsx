@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useApp } from "./shell";
-import { StatusPill, ModePill, inr, ago, Empty } from "./ui";
+import { StatusPill, inr, ago, Empty } from "./ui";
 
 export interface InviteRow {
   run_id: string; invite_id: string; status: string; fee: number | null; offer: number;
@@ -34,7 +34,7 @@ export const ACTION_LABEL: Record<string, string> = {
   close_unclear: "Closed (still unclear)", escalation: "Escalated to manager", late_reply: "Forwarded to manager",
 };
 
-export type Col = "invite" | "creator" | "campaign" | "offer" | "fee" | "delivery" | "status" | "reply" | "action" | "budget" | "activity" | "mode";
+export type Col = "invite" | "creator" | "campaign" | "offer" | "fee" | "delivery" | "status" | "reply" | "action" | "budget" | "activity";
 
 export function InviteTable({ rows, cols, empty }: { rows: InviteRow[] | null; cols: Col[]; empty: React.ReactNode }) {
   const router = useRouter();
@@ -42,7 +42,7 @@ export function InviteTable({ rows, cols, empty }: { rows: InviteRow[] | null; c
   if (rows.length === 0) return <div className="card">{empty}</div>;
   const head: Record<Col, string> = {
     invite: "Invite", creator: "Creator", campaign: "Campaign", offer: "Offer on table", fee: "Agreed fee", delivery: "Delivery",
-    status: "Status", reply: "Their latest reply", action: "Agent's last action", budget: "Std / max", activity: "Last activity", mode: "Run",
+    status: "Status", reply: "Their latest reply", action: "Agent's last action", budget: "Std / max", activity: "Last activity",
   };
   const open = (r: InviteRow) => router.push(`/runs/${r.run_id}?invite=${encodeURIComponent(r.invite_id)}`);
   return (
@@ -60,12 +60,11 @@ export function InviteTable({ rows, cols, empty }: { rows: InviteRow[] | null; c
                   case "offer": return <td key={c} className="num">{inr(r.offer)}</td>;
                   case "fee": return <td key={c} className="num"><b>{r.fee != null ? inr(r.fee) : "-"}</b></td>;
                   case "budget": return <td key={c} className="num small">{inr(r.standard_fee)} / {inr(r.max_fee)}</td>;
-                  case "delivery": return <td key={c}><span className={`pill ${r.offer_delivery === "sent" ? "t-mint" : r.offer_delivery === "failed" ? "t-rose" : "t-butter"}`}>{r.offer_delivery === "sent" ? "Emailed" : r.offer_delivery === "failed" ? "Failed" : r.offer_delivery === "recorded" ? "Test outbox" : "—"}</span></td>;
+                  case "delivery": return <td key={c}><span className={`pill ${r.offer_delivery === "sent" ? "t-mint" : r.offer_delivery === "failed" ? "t-rose" : "t-butter"}`}>{r.offer_delivery === "sent" ? "Emailed" : r.offer_delivery === "failed" ? "Failed" : "—"}</span></td>;
                   case "status": return <td key={c}><StatusPill status={r.status} /></td>;
                   case "reply": return <td key={c} style={{ maxWidth: 320 }}>{r.last_reply ? <span>“{r.last_reply.slice(0, 140)}{r.last_reply.length > 140 ? "…" : ""}”</span> : <span className="muted">No reply yet</span>}</td>;
                   case "action": return <td key={c}>{r.last_out_kind ? ACTION_LABEL[r.last_out_kind] ?? r.last_out_kind : "—"}</td>;
                   case "activity": return <td key={c} className="small muted">{ago(r.last_activity)}</td>;
-                  case "mode": return <td key={c}><ModePill mode={r.mode} /></td>;
                 }
               })}
             </tr>

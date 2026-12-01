@@ -25,7 +25,7 @@ export default function Deals() {
 
       <h3 style={{ margin: "6px 0 10px" }}>Confirmed deals</h3>
       {error && <div className="errors">{error}</div>}
-      <InviteTable rows={rows} cols={["invite", "creator", "campaign", "fee", "budget", "action", "activity", "mode"]} empty={<EmptyStage text="No confirmed deals yet." />} />
+      <InviteTable rows={rows} cols={["invite", "creator", "campaign", "fee", "budget", "action", "activity"]} empty={<EmptyStage text="No confirmed deals yet." />} />
 
       <h3 style={{ margin: "22px 0 10px" }}>Summaries sent to managers</h3>
       <div className="card">

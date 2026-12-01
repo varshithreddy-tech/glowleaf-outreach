@@ -89,10 +89,20 @@ Create a free cron job at cron-job.org:
 
 The run page also polls on every load and has a **Check inbox now** button.
 
-## UI
+## UI (live-only dashboard)
 
-- `/` — drag-and-drop upload, **Live (real emails)** / **Test mode** toggle, recent runs.
-- `/runs/{id}` — per-invite status table (fee, counter / clarification / reminder used), each invite's email thread, the summary once sent, emails to the manager, validation errors in red. Test-mode runs also show **DEMO — simulated creator reply** and **Fast-forward 30 min**. All text is rendered through React (escaped; no `innerHTML`).
+The website is a live tool: every upload sends real offers from the Glowleaf Gmail. A left navigator follows the outreach process, one page per step:
+
+- `/overview` — dashboard: creators reached, reply rate, deals, committed spend, outreach funnel, where every invite stands, 14-day email activity, latest activity, recent campaigns.
+- `/` — **1 Upload roster** (drag-and-drop .xlsx, recent runs).
+- `/offers` — **2 Offers sent** (delivery status per creator).
+- `/replies` — **3 Replies & negotiation** (what each creator said, what the agent did, agreed fee).
+- `/escalations` — **4 Escalations** (off-brief asks waiting for the manager, with the creator's words).
+- `/follow-ups` — **5 Follow-ups** (awaiting reply, reminder sent, no response).
+- `/deals` — **6 Deals & summary** (confirmed deals, spend vs approved max, summaries sent).
+- `/campaigns` and `/runs/{id}` — every upload; tabs for Overview, Creators, Conversations, Manager emails and Summary, plus **Check inbox now**.
+
+Pastel light theme only. All text is rendered through React (escaped; no `innerHTML`). Test mode is **not** offered in the UI. The API still accepts `mode=test` and the token-protected `/api/test/*` endpoints, because the brief's grader and the eval suite use them; test runs never send email and are hidden from the dashboard.
 
 ## Tests and evals
 

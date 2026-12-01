@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useStage, EmptyStage } from "../components/invites";
 import { Icon } from "../components/icons";
-import { inr, ago, ModePill } from "../components/ui";
+import { inr, ago } from "../components/ui";
 
 export default function Escalations() {
   const { rows, error } = useStage("escalations");
@@ -26,7 +26,6 @@ export default function Escalations() {
                   <h3 style={{ marginTop: 8 }}>{r.name} · {r.invite_id}</h3>
                   <div className="sub">{r.campaign} · {r.email}</div>
                 </div>
-                <ModePill mode={r.mode} />
               </div>
               <div className="small muted">What they wrote</div>
               <blockquote style={{ margin: "6px 0 12px", padding: "10px 12px", background: "var(--butter)", borderRadius: 10, color: "var(--ink)" }}>
