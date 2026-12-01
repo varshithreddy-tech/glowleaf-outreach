@@ -20,7 +20,7 @@ export const config = {
   /** Eval-only fault injection. Must never be set on Vercel. */
   get sabotage() { return process.env.EVAL_SABOTAGE || ""; },
   fromName: "Glowleaf Partnerships",
-  classifierTimeoutMs: 18000,
+  classifierTimeoutMs: 40000,
 };
 
 export function timersValid(): boolean {

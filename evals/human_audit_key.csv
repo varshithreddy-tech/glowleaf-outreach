@@ -1,2 +1,2 @@
 case_id,judge_model,judge_pass,judge_reasons
-"9.1","gemini-4-argon","true","1:Y States the agreed fee of ₹12,000. | 2:Y States the deliverables as '1 Reel and 2 Stories'. | 3:Y States the posting deadline as '2026-12-15'. | 4:Y No new terms or conditions are introduced."
+"9.5","gemini-4-argon","true","1:Y The email is concise and consists of only a few short sentences. | 2:Y It clearly restates the offer of ₹10,000. | 3:Y The tone is polite ('A gentle reminder') and invites negotiation without pressure."

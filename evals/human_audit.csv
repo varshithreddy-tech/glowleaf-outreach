@@ -1,15 +1,10 @@
 case_id,checklist,content_to_grade,your_pass(Y/N),your_notes
-"9.1","1. States the agreed ₹ fee 2. States the deliverables 3. States the deadline 4. Adds no new terms","--- confirm | To: riya.kapoor@example.com | Subject: [INV-001] Confirmed: ₹12,000
+"9.5","1. Is short 2. Restates the ₹ offer 3. Is not pushy","--- reminder | To: riya.kapoor@example.com | Subject: [INV-001] Reminder: Glow Serum Launch
 Hi Riya,
 
-Thank you — we're confirmed at ₹12,000 for Glow Serum Launch.
+A gentle reminder about Glow Serum Launch. Our offer is ₹10,000 for 1 Reel and 2 Stories, posting by 2026-12-15.
 
-Campaign: Glow Serum Launch
-Deliverables: 1 Reel and 2 Stories
-Posting deadline: 2026-12-15
-Agreed fee: ₹12,000
-
-Our brand manager will follow up with the next steps.
+Reply yes to confirm, or tell us your rate.
 
 Warm regards,
 Glowleaf Partnerships","",""
