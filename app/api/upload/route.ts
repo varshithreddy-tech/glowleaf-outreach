@@ -9,6 +9,8 @@ const MAX_BYTES = 4 * 1024 * 1024;
 export const POST = handler(async (req: Request) => {
   const ct = req.headers.get("content-type") || "";
   if (!ct.toLowerCase().includes("multipart/form-data")) {
+    const len = Number(req.headers.get("content-length") || 0);
+    if (!ct || len === 0) return err(400, 'No file uploaded. Send the .xlsx as multipart/form-data in a field named "file".');
     return err(415, 'Upload the roster as multipart/form-data with the .xlsx in a field named "file".');
   }
   let form: FormData;
