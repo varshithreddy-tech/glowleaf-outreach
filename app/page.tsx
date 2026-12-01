@@ -56,7 +56,7 @@ export default function UploadStep() {
             onDragLeave={() => setOver(false)}
             onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files?.[0]; if (f) setFile(f); }}
           >
-            <div style={{ color: "var(--primary)" }}><Icon name="upload" size={28} /></div>
+            <span className="up"><Icon name="upload" size={24} /></span>
             <div style={{ marginTop: 6 }}>{file ? <b>{file.name}</b> : <>Drag and drop the roster <b>.xlsx</b> here, or click to choose</>}</div>
             <div className="small muted">Two sheets: Creators and Invitations (see the template).</div>
             <input ref={input} type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style={{ display: "none" }} onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
@@ -67,8 +67,8 @@ export default function UploadStep() {
             <span style={{ display: "flex", gap: 8 }}>
               {file && <button className="btn ghost" onClick={() => { setFile(null); setResult(null); }}>Clear</button>}
               <button className="btn" disabled={!file || busy} onClick={upload}>
-                <Icon name="send" size={15} />
                 {busy ? "Uploading…" : "Upload and send offers"}
+                <span className="chip"><Icon name={busy ? "refresh" : "arrow"} size={13} /></span>
               </button>
             </span>
           </div>

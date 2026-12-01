@@ -141,8 +141,8 @@ export default function RunPage({ params }: { params: Promise<{ id: string }> })
                 <OutcomeProgress c={c} />
                 <div className="legend">
                   <span><i style={{ background: "var(--c-confirmed)" }} />Confirmed {c.confirmed}</span>
-                  <span><i style={{ background: "var(--c-progress)" }} />In progress {c.in_progress}</span>
                   <span><i style={{ background: "var(--c-escalated)" }} />Escalated {c.escalated}</span>
+                  <span><i style={{ background: "var(--c-progress)" }} />In progress {c.in_progress}</span>
                   <span><i style={{ background: "var(--c-declined)" }} />Declined {c.declined}</span>
                   <span><i style={{ background: "var(--c-noresp)" }} />No response {c.no_response}</span>
                 </div>
@@ -192,7 +192,7 @@ export default function RunPage({ params }: { params: Promise<{ id: string }> })
               <div className="card" style={{ padding: 8 }}>
                 {inv.map((i) => (
                   <button key={i.invite_id} onClick={() => setSel(i.invite_id)}
-                    style={{ display: "block", width: "100%", textAlign: "left", border: 0, borderRadius: 10, padding: "10px 12px", cursor: "pointer", background: sel === i.invite_id ? "var(--primary-soft)" : "transparent", color: "var(--ink)" }}>
+                    style={{ display: "block", width: "100%", textAlign: "left", border: 0, borderRadius: 10, padding: "10px 12px", cursor: "pointer", background: sel === i.invite_id ? "var(--accent-soft)" : "transparent", color: "var(--ink)" }}>
                     <b>{i.invite_id}</b> · {i.creator_name ?? i.creator_id}
                     <div style={{ marginTop: 4 }}><StatusPill status={i.status} /></div>
                   </button>

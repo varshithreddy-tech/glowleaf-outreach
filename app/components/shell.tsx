@@ -65,12 +65,27 @@ export function Shell({ children }: { children: React.ReactNode }) {
     return () => clearInterval(t);
   }, [refresh, path]);
 
+  // Light / dark theme, remembered per browser (the inline script in layout.tsx applies it before paint).
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  useEffect(() => {
+    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  }, []);
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("glowleaf.theme", next); } catch {}
+  };
+  const [spinning, setSpinning] = useState(false);
+  const doRefresh = async () => { setSpinning(true); await refresh(); setTimeout(() => setSpinning(false), 500); };
+
   const { crumb, title } = titleFor(path);
   const t = dash?.totals;
   const isActive = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 
   return (
     <AppCtx.Provider value={{ mode, setMode, dash, refresh }}>
+      <div className="bg-glow" aria-hidden="true"><span className="b1" /><span className="b2" /><span className="b3" /></div>
       <div className="app">
         <aside className="side">
           <Link href="/overview" className="brand">
@@ -111,11 +126,16 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <h1 className="page-title">{title}</h1>
             </div>
             <div className="row" style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-              <button className="btn ghost sm" onClick={refresh} title="Refresh numbers"><Icon name="refresh" size={15} /> Refresh</button>
-              <Link href="/" className="btn sm"><Icon name="plus" size={15} /> New campaign</Link>
+              <button className={"icon-btn" + (spinning ? " spin" : "")} onClick={doRefresh} title="Refresh numbers" aria-label="Refresh numbers"><Icon name="refresh" size={16} /></button>
+              <button className="theme-toggle" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Light theme" : "Dark theme"}>
+                <span className="ic sun"><Icon name="sun" size={14} /></span>
+                <span className="ic moon"><Icon name="moon" size={14} /></span>
+                <span className="knob"><Icon name={theme === "dark" ? "moon" : "sun"} size={14} /></span>
+              </button>
+              <Link href="/" className="btn sm">New campaign <span className="chip"><Icon name="arrow" size={13} /></span></Link>
             </div>
           </header>
-          <div className="content">{children}</div>
+          <div className="content"><div className="page" key={path}>{children}</div></div>
         </div>
       </div>
     </AppCtx.Provider>

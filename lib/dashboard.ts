@@ -103,8 +103,8 @@ export async function dashboardData(mode: ModeFilter) {
     ],
     outcomes: [
       { key: "CONFIRMED", label: "Confirmed", value: totals.confirmed },
-      { key: "IN_PROGRESS", label: "In progress", value: totals.in_progress },
       { key: "ESCALATED", label: "Escalated", value: totals.escalated },
+      { key: "IN_PROGRESS", label: "In progress", value: totals.in_progress },
       { key: "DECLINED", label: "Declined", value: totals.declined },
       { key: "NO_RESPONSE", label: "No response", value: totals.no_response },
     ],

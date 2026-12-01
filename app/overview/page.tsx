@@ -20,7 +20,17 @@ export default function Overview() {
 
   return (
     <>
-      <p className="lead">Every campaign moves through six steps. Click any step, number or chart to drill into the creators behind it.</p>
+      <div className="hero" style={{ margin: "4px 0 26px" }}>
+        <span className="eyebrow">Live · inbox checked every minute</span>
+        <h2 style={{ fontSize: 34, lineHeight: 1.1, letterSpacing: "-0.03em", margin: "14px 0 8px", fontWeight: 800, maxWidth: 720 }}>
+          Every creator deal, tracked from first offer to signed fee.
+        </h2>
+        <p className="lead" style={{ marginBottom: 16 }}>Each campaign moves through six steps. Click any step, number or chart to see the creators behind it.</p>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <Link href="/" className="btn">Start a campaign <span className="chip"><Icon name="arrow" size={14} /></span></Link>
+          <Link href="/campaigns" className="btn ghost">See campaigns</Link>
+        </div>
+      </div>
 
       <div className="steps-row" style={{ marginBottom: 18 }}>
         {STEPS.map((s) => (

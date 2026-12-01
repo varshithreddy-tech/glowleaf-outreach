@@ -21,7 +21,7 @@ export default function FollowUps() {
       </p>
       <div className="grid g3" style={{ marginBottom: 16 }}>
         {GROUPS.map((x) => (
-          <button key={x.key} className="card kpi" onClick={() => setG(x.key)} style={{ textAlign: "left", cursor: "pointer", outline: g === x.key ? "2px solid var(--primary)" : "none" }}>
+          <button key={x.key} className="card kpi" onClick={() => setG(x.key)} style={{ textAlign: "left", cursor: "pointer", outline: g === x.key ? "2px solid var(--accent)" : "none" }}>
             <span className={`pill ${x.tone}`}>{x.label}</span>
             <div className="k-value" style={{ marginTop: 8 }}>{rows ? rows.filter((r) => x.match(r.status)).length : "…"}</div>
             <div className="k-foot">Click to show these creators</div>

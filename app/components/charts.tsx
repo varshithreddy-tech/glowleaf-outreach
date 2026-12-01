@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { CountUp } from "./ui";
 
 type Tip = { x: number; y: number; lines: [string, string][] } | null;
 
@@ -38,10 +39,10 @@ export function Funnel({ data, links }: { data: { stage: string; value: number }
           >
             <span style={{ color: "var(--ink-2)" }}>{d.stage}</span>
             <span style={{ background: "var(--grid)", borderRadius: 6, height: 22, position: "relative" }}>
-              <span style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${w}%`, background: ramp[i], borderRadius: 6 }} />
+              <span className="bar-grow" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${w}%`, background: ramp[i], borderRadius: 6, animationDelay: `${i * 120}ms` }} />
             </span>
             <span className="num" style={{ fontWeight: 600 }}>
-              {d.value} <span className="muted small" style={{ fontWeight: 400 }}>{i > 0 && top ? `${Math.round((100 * d.value) / top)}%` : ""}</span>
+              <CountUp value={d.value} /> <span className="muted small" style={{ fontWeight: 400 }}>{i > 0 && top ? `${Math.round((100 * d.value) / top)}%` : ""}</span>
             </span>
           </div>
         );
@@ -76,6 +77,7 @@ export function OutcomeBar({ data }: { data: { key: string; label: string; value
             onClick={() => router.push(OUT_LINK[d.key])}
             onMouseMove={(e) => setTip({ x: e.clientX, y: e.clientY, lines: [[d.label, ""], ["Invites", String(d.value)], ["Share", Math.round((100 * d.value) / total) + "%"]] })}
             onMouseLeave={() => setTip(null)}
+            className="bar-grow"
             style={{ width: `${(100 * d.value) / total}%`, background: OUT_COL[d.key], cursor: "pointer", minWidth: 4 }}
           />
         ))}
@@ -109,7 +111,7 @@ export function ActivityBars({ data }: { data: { day: string; sent: number; repl
     const h = Math.max(2, (plotH * v) / nice);
     const r = Math.min(4, bw / 2, h);
     const yy = T + plotH - h;
-    return <path d={`M${x},${T + plotH} V${yy + r} Q${x},${yy} ${x + r},${yy} H${x + bw - r} Q${x + bw},${yy} ${x + bw},${yy + r} V${T + plotH} Z`} fill={col} />;
+    return <path className="col-grow" d={`M${x},${T + plotH} V${yy + r} Q${x},${yy} ${x + r},${yy} H${x + bw - r} Q${x + bw},${yy} ${x + bw},${yy + r} V${T + plotH} Z`} fill={col} />;
   };
   return (
     <div style={{ position: "relative" }}>
@@ -128,7 +130,7 @@ export function ActivityBars({ data }: { data: { day: string; sent: number; repl
           const cx = x0 + slot / 2;
           return (
             <g key={d.day}>
-              {hover === i && <rect x={x0 + 1} y={T} width={slot - 2} height={plotH} fill="var(--primary-soft)" rx={6} />}
+              {hover === i && <rect x={x0 + 1} y={T} width={slot - 2} height={plotH} fill="var(--accent-soft)" rx={6} />}
               {bar(cx - bw - 1, d.sent, "var(--c-sent)")}
               {bar(cx + 1, d.replies, "var(--c-replies)")}
               {(i % 2 === 1 || data.length <= 7) && <text x={cx} y={H - 6} textAnchor="middle" fontSize="10" fill="var(--muted)">{fmtDay(d.day)}</text>}
