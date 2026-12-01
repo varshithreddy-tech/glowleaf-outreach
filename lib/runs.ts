@@ -143,6 +143,7 @@ export async function runView(id: string, opts: { poll: boolean } = { poll: true
     run = (await getRun(id))!;
   }
   const invites = (await sql()`SELECT * FROM invites WHERE run_id = ${id} ORDER BY position`) as InviteRow[];
+  const creatorMap = new Map(((await sql()`SELECT * FROM creators WHERE run_id = ${id}`) as CreatorRow[]).map((c) => [c.creator_id, c]));
   const msgs = (await sql()`SELECT * FROM messages WHERE run_id = ${id} ORDER BY sent_at, id`) as MessageRow[];
   const summaries = (await sql()`SELECT manager_email, lines, sent_at FROM summaries WHERE run_id = ${id} ORDER BY sent_at`) as { manager_email: string; lines: string[]; sent_at: string }[];
   const allFinal = invites.length > 0 && invites.every((i) => isFinal(i.status));
@@ -171,6 +172,12 @@ export async function runView(id: string, opts: { poll: boolean } = { poll: true
       reminder_sent: i.reminder_sent,
       manager_email: i.manager_email,
       campaign: i.campaign,
+      deliverables: i.deliverables,
+      post_deadline: i.post_deadline,
+      creator_name: creatorMap.get(i.creator_id)?.name ?? null,
+      creator_email: creatorMap.get(i.creator_id)?.email ?? null,
+      standard_fee: creatorMap.get(i.creator_id)?.standard_fee ?? null,
+      max_fee: creatorMap.get(i.creator_id)?.max_fee ?? null,
     })),
     emails: msgs
       .filter((m) => m.direction === "out")
