@@ -117,7 +117,14 @@ export async function sendEmail(args: SendArgs): Promise<SendResult> {
 
   let delivery = "recorded";
   let error: string | null = null;
-  if (run.mode === "live") {
+  if (run.mode === "test" && to.includes("+smtpfail@")) {
+    // Test-mode fault injection (eval 10.4): simulate an SMTP failure, retried once, then logged.
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      await logEvent(run.id, invite?.invite_id ?? null, "smtp_error", { attempt, error: "simulated SMTP failure", to, subject: email.subject });
+    }
+    delivery = "failed";
+    error = "simulated SMTP failure (test mode)";
+  } else if (run.mode === "live") {
     if (!config.gmailAddress || !config.gmailAppPassword) {
       delivery = "failed";
       error = "Gmail is not configured (GMAIL_ADDRESS / GMAIL_APP_PASSWORD)";

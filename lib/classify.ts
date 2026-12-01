@@ -63,9 +63,9 @@ Fields:
 - evidence: a short EXACT quote from the reply that supports the intent (copy verbatim, no paraphrase).
 - confidence: 0..1.
 Hinglish and other Indian-English phrasing are normal ("haan" = yes, "kar dungi/dunga" = I'll do it, "nahi" = no).
-Return only JSON.`;
+Return only JSON with exactly these keys: intent, fee_text, out_of_scope_items, question, question_topics, secondary_intent, evidence, confidence.`;
 
-const RESPONSE_SCHEMA = {
+export const RESPONSE_SCHEMA = {
   type: "object",
   properties: {
     intent: { type: "string", enum: [...INTENTS] },
@@ -109,7 +109,7 @@ async function callModel(reply: string, ctx: ClassifyContext, fault: Fault): Pro
         systemInstruction: SYSTEM,
         temperature: 0,
         responseMimeType: "application/json",
-        responseSchema: RESPONSE_SCHEMA,
+        // No API-side responseSchema: it makes gemini-3.x calls 10x slower. Zod validates instead.
         thinkingConfig: config.geminiModel.startsWith("gemini-2") ? { thinkingBudget: 512 } : { thinkingLevel: ThinkingLevel.LOW },
         abortSignal: controller.signal,
       },

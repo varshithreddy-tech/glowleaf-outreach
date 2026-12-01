@@ -176,7 +176,7 @@ export async function runView(id: string, opts: { poll: boolean } = { poll: true
     })),
     emails: msgs
       .filter((m) => m.direction === "out")
-      .map((m) => ({ invite_id: m.invite_id, to: m.to_addr, subject: m.subject, body: m.body, kind: m.kind, sent_at: m.sent_at, delivery: m.delivery, error: m.error })),
+      .map((m) => ({ invite_id: m.invite_id, to: m.to_addr, subject: m.subject, body: m.body, kind: m.kind, sent_at: m.sent_at, delivery: m.delivery, error: m.error, message_id: m.message_id })),
     inbound: msgs
       .filter((m) => m.direction === "in")
       .map((m) => ({ invite_id: m.invite_id, from: m.from_addr, subject: m.subject, body: m.body, kind: m.kind, received_at: m.sent_at })),

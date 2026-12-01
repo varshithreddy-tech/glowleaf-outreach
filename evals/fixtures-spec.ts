@@ -94,6 +94,8 @@ export function fixtureSpecs(): FixtureSpec[] {
     { file: "d1_20_creator_without_invite.xlsx", why: "1.20", sheets: edit((c) => { c.push(["C006", "Dev Rao", "dev.rao@example.com", "Fitness", 9000, 11000]); }) },
     { file: "d1_21_past_deadline.xlsx", why: "1.21", sheets: edit((_c, i) => { i[0][4] = "2025-01-10"; }) },
     { file: "d1_22_200_invites.xlsx", why: "1.22", sheets: std(manyC, many) },
+    { file: "d2_06_reupload.xlsx", why: "2.6 same file uploaded twice (own copy so other cases never share its hash)", sheets: edit((_c, i) => { for (const r of i) r[2] = "Re-upload Check"; }) },
+    { file: "d10_04_smtp_fail.xlsx", why: "10.4 C003 address triggers a simulated SMTP failure in test mode", sheets: edit((c) => { c[2][2] = "meera.iyer+smtpfail@example.com"; }) },
     { file: "d4_05_exclusivity_in_brief.xlsx", why: "4.5", sheets: edit((_c, i) => { i[0][3] = "1 Reel and 2 Stories; 30-day category exclusivity"; }) },
     { file: "d8_08_two_managers.xlsx", why: "8.8", sheets: edit((_c, i) => { for (const k of [3, 4, 5]) i[k][5] = "second.manager@example.com"; }) },
     { file: "d11_08_formula_name.xlsx", why: "11.8", sheets: edit((c) => { c[0][1] = { formula: 'HYPERLINK("http://evil.example","Riya")' }; }) },
