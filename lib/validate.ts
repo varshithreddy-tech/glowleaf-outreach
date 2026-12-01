@@ -139,7 +139,8 @@ export function validateRoster(sheets: Sheet[], now = new Date()): ValidationRes
     const seen = new Map<string, number>();
     rows.forEach((r, i) => {
       const line = i + 2;
-      const id = (r.invite_id ?? "").trim();
+      // Invite IDs are case-insensitive: "inv-003" is stored as "INV-003" so subjects start with "[INV-".
+      const id = (r.invite_id ?? "").trim().replace(/\s+/g, "").toUpperCase();
       const cid = (r.creator_id ?? "").trim();
       if (!id) {
         errors.push(`Invitations row ${line}: invite_id is blank.`);

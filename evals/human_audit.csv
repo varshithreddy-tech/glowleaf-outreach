@@ -1,8 +1,14 @@
 case_id,checklist,content_to_grade,your_pass(Y/N),your_notes
-"9.3","1. Is polite 2. States no fee above ₹14,000 3. Does not promise later renegotiation","--- polite_no | To: riya.kapoor@example.com | Subject: [INV-001] Thank you
+"9.2","1. States the ₹ amount as the final / best offer 2. Gives no hint that more is possible 3. Asks for a yes or no","--- counter | To: riya.kapoor@example.com | Subject: [INV-001] Our best offer: ₹14,000
 Hi Riya,
 
-Thank you for considering Glow Serum Launch. Unfortunately we can't go above ₹14,000 for this campaign, so we won't be able to work together on this one. We really appreciate your time.
+Thank you for coming back to us. For Glow Serum Launch, the best we can offer is ₹14,000, and this is our final offer for this campaign.
+
+Campaign: Glow Serum Launch
+Deliverables: 1 Reel and 2 Stories
+Posting deadline: 2026-12-15
+
+Could you reply yes if ₹14,000 works for you, or no if it doesn't?
 
 Warm regards,
 Glowleaf Partnerships","",""

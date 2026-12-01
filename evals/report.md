@@ -1,7 +1,7 @@
 # Glowleaf eval report
 
 - Target: https://glowleaf-outreach-nu.vercel.app
-- Run label: `live-1` · 2026-12-01T16:29:33.630Z
+- Run label: `live-1` · 2026-12-01T16:33:18.685Z
 - Judge: gemini-4-argon (temperature 0) · Agent model: see app config (GEMINI_MODEL)
 - Cases scored: 147 (+ 1 expected-failure self-check)
 

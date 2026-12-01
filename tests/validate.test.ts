@@ -56,6 +56,14 @@ describe("D1 file validation", () => {
     expect(r.errors).toEqual([]);
     expect(r.invites[0].invite_id).toBe("INV-001");
   });
+  it("lower-case invite IDs are normalised to INV-", () => {
+    const r = validateRoster([
+      { name: "Creators", rows: [["creator_id", "name", "email", "niche", "standard_fee", "max_fee"], ["c002", "Togari", "t@example.com", "", "6000", "12000"]] },
+      { name: "Invitations", rows: [["invite_id", "creator_id", "campaign", "deliverables", "post_deadline", "manager_email"], ["inv-003", "c002", "Glow", "1 Reel", "2026-12-15", "m@example.com"], ["Inv-002", "c002", "Glow", "1 Reel", "2026-12-15", "m@example.com"]] },
+    ], NOW);
+    expect(r.errors).toEqual([]);
+    expect(r.invites.map((i) => i.invite_id)).toEqual(["INV-003", "INV-002"]);
+  });
   it("1.18 fees as text", async () => {
     const r = await check("d1_18_fees_as_text.xlsx");
     expect(r.errors).toEqual([]);
