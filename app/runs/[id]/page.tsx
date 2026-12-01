@@ -109,7 +109,7 @@ export default function RunPage({ params }: { params: Promise<{ id: string }> })
     [
       ...run.emails.filter((e) => e.invite_id === inv).map((e) => ({ ...e, dir: "out" as const, t: e.sent_at })),
       ...run.inbound.filter((e) => e.invite_id === inv).map((e) => ({ ...e, dir: "in" as const, t: e.received_at })),
-    ].sort((a, b) => String(a.t).localeCompare(String(b.t)));
+    ].sort((a, b) => String(a.t).localeCompare(String(b.t)) || (a.dir === b.dir ? 0 : a.dir === "in" ? -1 : 1));
 
   const managerMail = run.emails.filter((e) => ["summary", "file_error"].includes(e.kind) || (!e.invite_id && e.kind !== "offer"));
 

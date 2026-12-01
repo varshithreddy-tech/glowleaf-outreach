@@ -1,2 +1,2 @@
 case_id,judge_model,judge_pass,judge_reasons
-"5.8","gemini-4-argon","false","1:Y Restates the ₹10,000 offer. | 2:Y Asks if they are happy with the amount (yes) or what fee would work. | 3:N Contains two separate questions ('are you happy at ₹10,000?' and 'If not, what fee would work?')."
+"9.1","gemini-4-argon","true","1:Y States the agreed fee of ₹12,000. | 2:Y States the deliverables as '1 Reel and 2 Stories'. | 3:Y States the posting deadline as '2026-12-15'. | 4:Y No new terms or conditions are introduced."

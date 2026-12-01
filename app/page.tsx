@@ -26,7 +26,7 @@ export default function Home() {
   const [over, setOver] = useState(false);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<UploadResult | null>(null);
-  const [runs, setRuns] = useState<RunItem[]>([]);
+  const [runs, setRuns] = useState<RunItem[] | null>(null);
   const input = useRef<HTMLInputElement>(null);
 
   async function loadRuns() {
@@ -119,7 +119,9 @@ export default function Home() {
 
       <h2>Recent runs</h2>
       <div className="card tablewrap">
-        {runs.length === 0 ? (
+        {runs === null ? (
+          <span className="muted">Loading…</span>
+        ) : runs.length === 0 ? (
           <span className="muted">No runs yet.</span>
         ) : (
           <table>
