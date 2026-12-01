@@ -51,7 +51,7 @@ All responses are JSON. Bad input never returns a 5xx: 400 / 401 / 404 / 405 / 4
 | `POST /api/upload` | multipart field `file` (.xlsx). Optional `mode=test` (form field or query) records emails without sending; optional `fresh=1`. Returns `{run_id, status, errors, warnings, invites}`. Rejected files return **400** with the same body. |
 | `GET /api/runs/{run_id}` | Polls the inbox first (live runs), runs timers, returns `{run_id, mode, status, errors, invites[], emails[], summary, ...}` |
 | `GET /api/runs` | Recent runs |
-| `GET/POST /api/poll` | Inbox + timers for all active runs. Requires `CRON_SECRET` as `x-cron-secret`, `Authorization: Bearer`, or `?key=` |
+| `GET/POST /api/poll` | Inbox + timers for all active runs. Requires `CRON_SECRET` as `x-cron-secret`, `Authorization: Bearer`, or `?key=`. Answers `{ok:true, queued:true}` at once and does the work right after (so cron never times out); `?wait=1` waits and returns the full result. |
 | `POST /api/test/inbound` | Header `x-test-token`. Body `{run_id, from, subject, body, message_id?, in_reply_to?, headers?}`. Same handler as real Gmail mail. |
 | `POST /api/test/tick` | Header `x-test-token`. Body `{run_id, advance_minutes}` (or query). Moves the run's clock, runs timers. |
 | `GET /api/health` | `{ok:true}` |
