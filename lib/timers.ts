@@ -71,18 +71,23 @@ function toTimerState(i: InviteRow) {
 }
 
 /** Timers for every recent active run (used by /api/poll). */
-export async function runAllTimers(): Promise<number> {
+export async function runAllTimers(budgetMs = 40_000): Promise<number> {
   // Only runs with at least one open invite whose next timer is due (live runs first).
   const minGap = Math.min(config.reminderAfterMin, config.closeAfterReminderMin);
   const runs = (await sql()`
     SELECT r.* FROM runs r
-    WHERE r.status = 'accepted' AND r.completed_at IS NULL AND r.created_at > now() - interval '3 days'
+    WHERE r.status = 'accepted' AND r.completed_at IS NULL
+      AND ((r.mode = 'live' AND r.created_at > now() - interval '3 days') OR (r.mode = 'test' AND r.created_at > now() - interval '3 hours'))
       AND EXISTS (
         SELECT 1 FROM invites i WHERE i.run_id = r.id
           AND i.status NOT IN ('CONFIRMED','DECLINED','NO_RESPONSE','ESCALATED')
           AND i.last_outbound_at + make_interval(mins => ${minGap}) <= now() + make_interval(secs => r.clock_offset_min * 60))
     ORDER BY (r.mode = 'live') DESC, r.created_at DESC LIMIT 100`) as RunRow[];
   let n = 0;
-  for (const r of runs) n += await runTimers(r);
+  const start = Date.now();
+  for (const r of runs) {
+    if (Date.now() - start > budgetMs) break; // the next poll continues
+    n += await runTimers(r);
+  }
   return n;
 }
