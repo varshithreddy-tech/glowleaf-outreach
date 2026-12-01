@@ -23,6 +23,8 @@ const poll = handler(async (req: Request) => {
       fetched: inbox.fetched,
       handled: inbox.handled,
       error: inbox.error,
+      stage: inbox.stage,
+      ms: inbox.ms,
       results: inbox.results.map((r) => ({ run_id: r.run_id, invite_id: r.invite_id, outcome: r.outcome, status: r.status })),
     },
     timer_changes: timerChanges,

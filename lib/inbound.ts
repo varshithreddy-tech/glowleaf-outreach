@@ -322,76 +322,106 @@ export interface PollResult {
   handled: number;
   results: InboundResult[];
   error?: string;
+  stage?: string;
+  ms?: number;
 }
 
-/** Fetch new Gmail messages and run each through handleInbound. Serialised by a DB lock. */
-export async function pollInbox(maxMessages = 40): Promise<PollResult> {
+const POLL_BUDGET_MS = 50_000;
+
+function withTimeout<T>(p: Promise<T>, ms: number, what: string): Promise<T> {
+  return Promise.race([p, new Promise<T>((_, rej) => setTimeout(() => rej(new Error(`${what} timed out after ${ms} ms`)), ms))]);
+}
+
+async function saveImapState(uidValidity: string, lastUid: number) {
+  await sql()`INSERT INTO kv (key, value) VALUES ('imap_state', ${JSON.stringify({ uidValidity, lastUid })}::jsonb)
+              ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
+}
+
+/** Fetch new Gmail messages and run each through handleInbound. Serialised by a DB lock, bounded in time. */
+export async function pollInbox(maxMessages = 25): Promise<PollResult> {
+  const started = Date.now();
   const empty = { fetched: 0, handled: 0, results: [] as InboundResult[] };
   if (!config.gmailAddress || !config.gmailAppPassword) return { ok: true, skipped: "Gmail not configured", ...empty };
-  if (!(await tryLock("imap", 55))) return { ok: true, skipped: "another poll is running", ...empty };
+  if (!(await tryLock("imap", 90))) return { ok: true, skipped: "another poll is running", ...empty };
   const client = new ImapFlow({
     host: "imap.gmail.com",
     port: 993,
     secure: true,
     auth: { user: config.gmailAddress, pass: config.gmailAppPassword },
     logger: false,
-    socketTimeout: 20_000,
+    connectionTimeout: 15_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 30_000,
   });
-  const out: PollResult = { ok: true, ...empty };
+  client.on("error", () => {});
+  const out: PollResult = { ok: true, ...empty, stage: "connect" };
   try {
-    await client.connect();
-    const mbox = await client.getMailboxLock("INBOX");
+    await withTimeout(client.connect(), 20_000, "IMAP connect/login");
+    out.stage = "open inbox";
+    const mbox = await withTimeout(client.getMailboxLock("INBOX"), 15_000, "IMAP open INBOX");
     try {
-      const status = client.mailbox && typeof client.mailbox === "object" ? client.mailbox : null;
-      const uidValidity = String(status?.uidValidity ?? "");
+      const box = client.mailbox && typeof client.mailbox === "object" ? client.mailbox : null;
+      const uidValidity = String(box?.uidValidity ?? "");
+      const uidNext = Number(box?.uidNext ?? 1);
       const st = ((await sql()`SELECT value FROM kv WHERE key = 'imap_state'`) as { value: { uidValidity: string; lastUid: number } }[])[0]?.value;
-      let uids: number[] = [];
-      if (!st || st.uidValidity !== uidValidity) {
-        const since = new Date(Date.now() - 2 * 24 * 3600_000);
-        uids = ((await client.search({ since }, { uid: true })) || []) as number[];
+      const known = !!st && st.uidValidity === uidValidity;
+      // First poll (or mailbox reset): start from the last 50 messages, never the whole inbox.
+      let lastUid = known ? st!.lastUid : Math.max(0, uidNext - 51);
+      if (uidNext - 1 <= lastUid) {
+        out.stage = "no new mail";
       } else {
-        uids = (((await client.search({ uid: `${st.lastUid + 1}:*` }, { uid: true })) || []) as number[]).filter((u) => u > st.lastUid);
+        out.stage = "read envelopes";
+        const candidates: { uid: number; relevant: boolean }[] = [];
+        for await (const m of client.fetch(`${lastUid + 1}:*`, { uid: true, envelope: true }, { uid: true })) {
+          if (m.uid <= lastUid) continue;
+          const subj = m.envelope?.subject || "";
+          candidates.push({ uid: m.uid, relevant: !!inviteIdFromSubject(subj) || !!m.envelope?.inReplyTo });
+          if (Date.now() - started > 25_000) break;
+        }
+        candidates.sort((a, b) => a.uid - b.uid);
+        out.stage = "process";
+        for (const c of candidates.slice(0, 200)) {
+          if (Date.now() - started > POLL_BUDGET_MS || out.fetched >= maxMessages) break;
+          if (c.relevant) {
+            const m = await withTimeout(client.fetchOne(String(c.uid), { source: true }, { uid: true }), 20_000, "IMAP fetch");
+            if (m && m.source) {
+              out.fetched++;
+              const parsed = await simpleParser(m.source);
+              const refs = Array.isArray(parsed.references) ? parsed.references : parsed.references ? [parsed.references] : [];
+              const headers: Record<string, string> = {};
+              for (const [k, v] of parsed.headers) headers[k] = typeof v === "string" ? v : JSON.stringify(v);
+              const r = await handleInbound({
+                from: parsed.from?.value?.[0]?.address || "",
+                subject: parsed.subject || "",
+                body: parsed.text || (typeof parsed.html === "string" ? parsed.html : "") || "",
+                messageId: parsed.messageId || null,
+                inReplyTo: parsed.inReplyTo || null,
+                references: refs,
+                headers,
+                source: "imap",
+              });
+              out.handled++;
+              out.results.push(r);
+            }
+          }
+          lastUid = Math.max(lastUid, c.uid);
+          await saveImapState(uidValidity, lastUid);
+        }
+        out.stage = "done";
       }
-      uids.sort((a, b) => a - b);
-      let lastUid = st && st.uidValidity === uidValidity ? st.lastUid : 0;
-      for (const uid of uids.slice(0, maxMessages)) {
-        const m = await client.fetchOne(String(uid), { source: true }, { uid: true });
-        lastUid = Math.max(lastUid, uid);
-        if (!m || !m.source) continue;
-        out.fetched++;
-        const parsed = await simpleParser(m.source);
-        const subject = parsed.subject || "";
-        const refs = Array.isArray(parsed.references) ? parsed.references : parsed.references ? [parsed.references] : [];
-        if (!inviteIdFromSubject(subject) && !parsed.inReplyTo && refs.length === 0) continue;
-        const headers: Record<string, string> = {};
-        for (const [k, v] of parsed.headers) headers[k] = typeof v === "string" ? v : JSON.stringify(v);
-        const from = parsed.from?.value?.[0]?.address || "";
-        const r = await handleInbound({
-          from,
-          subject,
-          body: parsed.text || (typeof parsed.html === "string" ? parsed.html : "") || "",
-          messageId: parsed.messageId || null,
-          inReplyTo: parsed.inReplyTo || null,
-          references: refs,
-          headers,
-          source: "imap",
-        });
-        out.handled++;
-        out.results.push(r);
-      }
-      await sql()`INSERT INTO kv (key, value) VALUES ('imap_state', ${JSON.stringify({ uidValidity, lastUid })}::jsonb)
-                  ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
+      if (!known) await saveImapState(uidValidity, lastUid);
     } finally {
       mbox.release();
     }
-    await client.logout();
+    await withTimeout(client.logout(), 5_000, "IMAP logout").catch(() => {});
   } catch (e) {
     out.ok = false;
-    out.error = String((e as Error)?.message || e).slice(0, 300);
+    out.error = `${out.stage}: ${String((e as Error)?.message || e).slice(0, 300)}`;
     await logEvent(null, null, "imap_error", { error: out.error });
     try { client.close(); } catch {}
   } finally {
     await unlock("imap").catch(() => {});
   }
+  out.ms = Date.now() - started;
   return out;
 }
