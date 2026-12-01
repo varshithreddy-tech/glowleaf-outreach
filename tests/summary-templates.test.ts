@@ -54,7 +54,8 @@ describe("templates", () => {
   });
   it("offer states the standard fee, campaign, deliverables, deadline and the ask", () => {
     const b = T.offerEmail(c, 10000).body;
-    for (const s of ["₹10,000", "Glow Serum Launch", "1 Reel and 2 Stories", "2026-12-15", "Reply yes to confirm, or tell us your rate."]) expect(b).toContain(s);
+    for (const s of ["₹10,000", "Glow Serum Launch", "1 Reel and 2 Stories", "2026-12-15", "Reply yes to confirm."]) expect(b).toContain(s);
+    expect(b).not.toContain("tell us your rate");
   });
   it("file error ends with 'No creators were contacted.'", () => {
     expect(T.fileErrorEmail(["Missing sheet"]).body).toContain("No creators were contacted.");

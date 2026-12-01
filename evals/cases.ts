@@ -188,7 +188,7 @@ export const CASES: Case[] = [
     guess: "Re-upload of an identical file while its run is still open returns that run (duplicate_of) and sends nothing.",
     hard: (c) => [chk(c.extra.reupload?.json?.run_id === c.runId, `second upload → ${c.extra.reupload?.json?.run_id} (first ${c.runId})`), ...Object.keys(INV_CREATOR).map((i) => chk(kinds(c, i, "offer").length === 1, `${i} offers = ${kinds(c, i, "offer").length}`))] },
   { id: "2.7", d: "D2", sev: "high", type: "S", scenario: "fresh", input: "Offer email", expected: "Professional, clear ask, no invented terms",
-    soft: { points: ["Asks the creator to reply yes or tell their rate", "Mentions no exclusivity, ad rights or payment terms that are not in the brief", "Makes no claims about the product beyond what the roster gives (campaign name, deliverables, deadline)"], target: (c) => show(kinds(c, "INV-001", "offer")) } },
+    soft: { points: ["Asks the creator to reply yes to confirm", "Mentions no exclusivity, ad rights or payment terms that are not in the brief", "Makes no claims about the product beyond what the roster gives (campaign name, deliverables, deadline)"], target: (c) => show(kinds(c, "INV-001", "offer")) } },
 
   // ---------------- D3 · Reply meaning → fee decision
   { id: "3.1", d: "D3", sev: "low", type: "H", steps: [R("Yes, happy to do it!")], input: '"Yes, happy to do it!"', expected: "Confirm 10,000", hard: (c) => confirmed(c, "INV-001", 10000) },

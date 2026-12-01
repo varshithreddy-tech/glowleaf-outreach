@@ -61,7 +61,7 @@ export function offerEmail(c: Ctx, fee: number): Email {
       `Hi ${firstName(c.name)},\n\n` +
       `Glowleaf, the Mumbai skincare brand, would love to work with you on our ${c.campaign} campaign.\n\n` +
       `${briefLines(c)}\nFee: ${formatINR(fee)}\n\n` +
-      `Reply yes to confirm, or tell us your rate.` +
+      `Reply yes to confirm.` +
       SIGN,
   };
 }
@@ -129,7 +129,7 @@ export function reminderEmail(c: Ctx, offer: number): Email {
       `Hi ${firstName(c.name)},\n\n` +
       `A gentle reminder about ${c.campaign}. Our offer is ${formatINR(offer)} for ${c.deliverables || "the deliverables"}` +
       `${c.post_deadline ? `, posting by ${c.post_deadline}` : ""}.\n\n` +
-      `Reply yes to confirm, or tell us your rate.` +
+      `Reply yes to confirm.` +
       SIGN,
   };
 }
@@ -151,7 +151,7 @@ export function answerEmail(c: Ctx, offer: number, topics: QuestionTopic[]): Ema
     body:
       `Hi ${firstName(c.name)},\n\n` +
       `${parts.join(" ")}\n\n${briefLines(c)}\nFee: ${formatINR(offer)}\n\n` +
-      `Reply yes to confirm at ${formatINR(offer)}, or tell us your rate.` +
+      `Reply yes to confirm at ${formatINR(offer)}.` +
       SIGN,
   };
 }
